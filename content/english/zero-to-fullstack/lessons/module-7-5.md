@@ -11,7 +11,7 @@ draft: false
 
 > 给一个**已经上线、有真实访客数据**的项目做一次存储升级：把 SQLite 换成 PostgreSQL。
 
-**这一节是加餐。** 若是项目继续用 SQLite，零到全栈一样是完整的。但 PostgreSQL 更值得学。
+**这一节是加餐。** 如果项目继续用 SQLite，零到全栈一样是完整的。但 PostgreSQL 更值得学。
 
 ---
 
