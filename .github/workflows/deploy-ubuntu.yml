@@ -1,0 +1,86 @@
+name: Deploy Hugo site to Ubuntu
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ubuntu-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production-ubuntu
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.0'
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.160.0'
+          extended: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build static site
+        env:
+          HUGO_ENVIRONMENT: production
+        run: npm run build
+
+      - name: Sync static site to Ubuntu
+        shell: bash
+        env:
+          DEPLOY_KEY: ${{ secrets.UBUNTU_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.UBUNTU_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -s public/index.html
+          : "${DEPLOY_KEY:?Set UBUNTU_DEPLOY_SSH_KEY in the production-ubuntu environment}"
+          : "${KNOWN_HOSTS:?Set UBUNTU_DEPLOY_KNOWN_HOSTS in the production-ubuntu environment}"
+
+          umask 077
+          ssh_dir=$(mktemp -d /tmp/joylibo-ssh.XXXXXX)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          unset DEPLOY_KEY KNOWN_HOSTS
+
+          cat > "$ssh_dir/config" <<EOF
+          Host production
+            HostName 182.254.229.21
+            User ubuntu
+            IdentityFile $ssh_dir/key
+            UserKnownHostsFile $ssh_dir/known_hosts
+            GlobalKnownHostsFile /dev/null
+            StrictHostKeyChecking yes
+            IdentitiesOnly yes
+            BatchMode yes
+            ConnectTimeout 15
+          EOF
+
+          rsync -rt --delay-updates --delete-delay --chmod=D755,F644 \
+            -e "ssh -F $ssh_dir/config" public/ production:/home/ubuntu/joylibo.github.io/public/

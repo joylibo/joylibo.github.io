@@ -88,9 +88,18 @@ hugo
 
 ### 自托管服务器（Ubuntu / Nginx）
 
-如果部署到自己的 Ubuntu 服务器，建议在服务器上完成静态构建，然后让 Nginx 托管构建产物。生产环境请使用和 CI 一致的 Hugo extended 版本（当前为 `0.160.0`）。
+推送到 `master` 后，`Deploy Hugo site to Ubuntu` 会在 GitHub Actions 的 Ubuntu 24.04 runner 上构建，再用 `rsync` 直接更新服务器上的 `/home/ubuntu/joylibo.github.io/public/`。也可以在 Actions 页面选中 `master` 手动运行。
 
-推荐直接使用项目中统一维护的生产构建命令：
+首次启用时，在仓库 **Settings → Environments** 创建 `production-ubuntu`，允许 `master` 部署，并添加两个 Environment secrets：
+
+- `UBUNTU_DEPLOY_SSH_KEY`：专用且不设口令的 SSH 私钥全文。将对应公钥加入服务器 `ubuntu` 用户的 `~/.ssh/authorized_keys`。
+- `UBUNTU_DEPLOY_KNOWN_HOSTS`：从可信渠道核验过的服务器 SSH 主机公钥行，格式为 `182.254.229.21 ssh-ed25519 <服务器主机公钥>`。可通过已有的可信 SSH 会话读取服务器的 `/etc/ssh/ssh_host_ed25519_key.pub`，取前两列并在前面加上 IP。
+
+服务器需要安装 `rsync`，允许 GitHub Runner 连接 SSH 端口，并确保 `ubuntu` 用户能写入目标目录。同步时会删除目标目录中本次构建已移除的文件，因此 `public/` 应只存放构建产物。发布后无需重载 Nginx。
+
+#### 手动构建
+
+如果需要在服务器上手动更新，可使用和 CI 一致的 Hugo Extended 版本（当前为 `0.160.0`）：
 
 ```bash
 cd ~/joylibo.github.io
@@ -111,7 +120,11 @@ hugo --gc --minify
 
 `npm ci` 会严格按照 `package-lock.json` 安装依赖，更适合服务器和 CI 环境；本地开发时继续使用 `npm install` 也可以。
 
-构建完成后，静态文件会输出到 `public/` 目录。Nginx 的 `root` 应指向这个目录，`server_name` 应填写实际要访问的网站域名。
+手动构建的静态文件会输出到 `public/` 目录。
+
+#### Nginx 配置
+
+自动部署和手动构建使用同一个 `public/` 目录。`server_name` 应填写实际访问的域名。
 
 如果使用中文域名，Nginx 配置中建议使用 Punycode，而不是直接写中文域名。例如 `李勃老师.com` 对应的 Punycode 是 `xn--ygr25xpohxwz.com`：
 
