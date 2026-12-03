@@ -1388,4 +1388,4 @@ npm run dev                     # http://localhost:3000
 
 ---
 
-[← 上一节：模块 7.4 看懂流量——访客日志与埋点](/zero-to-fullstack/lessons/module-7-4/) | 下一节：模块 7.6 自动化发布（尚未发布）
+[← 上一节：模块 7.4 看懂流量——访客日志与埋点](/zero-to-fullstack/lessons/module-7-4/) | [下一节：模块 7.6 自动化发布与 CI/CD →](/zero-to-fullstack/lessons/module-7-6/)
