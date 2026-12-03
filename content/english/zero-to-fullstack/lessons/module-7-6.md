@@ -1044,7 +1044,7 @@ ssh -o "PreferredAuthentications=password,keyboard-interactive" ubuntu@你的服
 
 ```mermaid
 flowchart LR
-    Browser["手机浏览器"] -->|HTTPS| Nginx["Nginx"]
+    Browser["浏览器"] -->|HTTPS| Nginx["Nginx"]
     Nginx -->|页面与静态资源| Files["前端构建产物 out/"]
     Nginx -->|/api/| Backend["FastAPI · 127.0.0.1:8000"]
     Backend -->|分析记录| DB["PostgreSQL · history 表"]
