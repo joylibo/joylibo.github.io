@@ -21,7 +21,7 @@ courses:
     - title: "零到全栈"
       status: "录制中"
       status_active: true
-      description: "从完全零基础出发，用 8 个模块、23 节课，带你把第一个全栈项目从本地跑到公网上线。"
+      description: "从完全零基础出发，用 8 个模块、39 节课，带你把第一个全栈项目从本地跑到公网上线。"
       tech:
         - "React"
         - "Next.js"
@@ -35,10 +35,10 @@ courses:
     - title: "玩转 Agent"
       status: "筹备中"
       status_active: false
-      description: "学会驾驭 Claude Code、Cursor 等 AI 工具完成真实任务，理解 Agent 背后的工作机制与局限。"
+      description: "学会驾驭 DeepSeek Harness、Pi Agent 等 AI 工具完成真实任务，理解 Agent 背后的工作机制与局限。"
       tech:
-        - "Claude Code"
-        - "Cursor"
+        - "DeepSeek Harness"
+        - "Pi Agent"
         - "AI 工作流"
         - "Prompt 工程"
       button:
