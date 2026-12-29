@@ -1071,4 +1071,4 @@ flowchart LR
 
 ---
 
-[← 上一节：模块 7.5 把存储从 SQLite 切换到 PostgreSQL](/zero-to-fullstack/lessons/module-7-5/) | 下一模块：模块 8（尚未发布）
+[← 上一节：模块 7.5 把存储从 SQLite 切换到 PostgreSQL](/zero-to-fullstack/lessons/module-7-5/) | [下一节：模块 8.1 软件江湖：外面的世界 →](/zero-to-fullstack/lessons/module-8-1/)
