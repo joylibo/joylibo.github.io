@@ -1,0 +1,33 @@
+# {{ site.Title }}
+
+> 从零开始，建立技术直觉。《零到全栈》按模块和课次排列，博客按发表时间倒序排列。
+
+{{ partial "license.md" . | strings.TrimSpace }}
+
+请在引用时注明作者和原文链接。下列链接指向 Markdown 全文，每篇开头都附有网页原文。
+
+{{- $lessons := where site.RegularPages "Section" "zero-to-fullstack" }}
+{{- $names := dict
+  "1" "建立学习起点" "2" "建立最小技术地图" "3" "做出第一个前端结果" "4" "把项目升级成现代前端"
+  "5" "理解 API，初识后端" "6" "感受生态的力量" "7" "走完真正的上线闭环" "8" "结课" }}
+{{- $module := "" }}
+{{- range $lessons.ByWeight }}
+  {{- $number := delimit (findRE "^[0-9]+" (strings.TrimPrefix "module-" .File.ContentBaseName) 1) "" | default "0" }}
+  {{- if ne $number $module }}
+    {{- $module = $number }}
+
+## 零到全栈 · {{ if eq $module "0" }}其他课件{{ else }}模块 {{ $module }}{{ with index $names $module }} · {{ . }}{{ end }}{{ end }}
+{{ end }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "Markdown").Permalink }}){{ with .Description }}：{{ . }}{{ end }}
+{{- end }}
+
+## 博客
+{{ range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "Markdown").Permalink }}){{ with .Description }}：{{ . }}{{ end }}
+{{- end }}
+
+## 站点入口
+
+- [首页]({{ site.Home.Permalink }})
+- [站点地图]({{ "sitemap.xml" | absURL }})
+- [RSS]({{ (site.Home.OutputFormats.Get "RSS").Permalink }})

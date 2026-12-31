@@ -40,6 +40,9 @@
           {{ end }}
 
           <div class="lb-article-share" aria-label="分享文章">
+            {{ with .OutputFormats.Get "Markdown" }}
+              <a href="{{ .RelPermalink }}" type="text/markdown" aria-label="查看本文的 Markdown 版本">Markdown</a>
+            {{ end }}
             <button type="button" data-native-share data-share-title="{{ $.Title }}">分享</button>
             <button type="button" data-copy-share>复制链接</button>
           </div>

@@ -1,0 +1,19 @@
+# 李勃老师.com — the canonical host for both Ubuntu and GitHub Pages.
+baseURL = "https://xn--ygr25xpohxwz.com/"
+enableRobotsTXT = true
+
+[outputs]
+home = ["HTML", "RSS", "WebAppManifest", "SearchIndex", "LLMs"]
+
+[outputFormats.LLMs]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
+
+# Only articles get a Markdown edition, not author profiles or theme pages.
+[[cascade]]
+outputs = ["HTML", "Markdown"]
+[cascade.target]
+kind = "page"
+path = "{/blog/**,/zero-to-fullstack/**}"

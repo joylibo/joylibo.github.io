@@ -1,0 +1,6 @@
+{{/* The head and the list must paginate the same collection in the same order. */}}
+{{ $pages := .RegularPages }}
+{{ if eq .Section "blog" }}
+  {{ $pages = $pages.ByDate.Reverse }}
+{{ end }}
+{{ return .Paginate $pages }}

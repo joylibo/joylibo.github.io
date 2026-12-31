@@ -5,11 +5,11 @@
     <div class="row gx-5">
       <div class="lg:col-8">
         <div class="row">
-          {{ $paginator := .Paginate .RegularPages.ByDate.Reverse }} {{ range
-          $paginator.Pages }}
-          <div class="md:col-6 mb-8">
-            {{ partial "components/blog-card" . }}
-          </div>
+          {{ $paginator := partial "section-pager.html" . }}
+          {{ range $paginator.Pages }}
+            <div class="md:col-6 mb-8">
+              {{ partial "components/blog-card" . }}
+            </div>
           {{ end }}
         </div>
         {{ partial "components/pagination.html" . }}

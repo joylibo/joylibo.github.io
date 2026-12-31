@@ -7,7 +7,7 @@
         <!-- lesson cards -->
         <div class="lg:col-8">
           <div class="row">
-            {{ $paginator:= .Paginate .RegularPages }}
+            {{ $paginator := partial "section-pager.html" . }}
             {{ range $paginator.Pages }}
               <div class="md:col-6 mb-8">
                 {{ partial "components/blog-card" . }}

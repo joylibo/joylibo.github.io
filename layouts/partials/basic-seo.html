@@ -46,10 +46,22 @@
 
 
 <!-- meta canonical -->
+{{ $canonical := .Permalink }}
+{{ if and .IsSection (in (slice "blog" "zero-to-fullstack") .Section) }}
+  {{ $pager := partial "section-pager.html" . }}
+  {{ $canonical = $pager.URL | absURL }}
+{{ end }}
 {{ with .Params.canonical }}
-  <link rel="canonical" href="{{ . }}" itemprop="url" />
+  {{ $canonical = . | absURL }}
+{{ end }}
+{{ if and hugo.IsProduction (ne .Kind "404") (not (.Param "noindex")) }}
+  <link rel="canonical" href="{{ $canonical }}" itemprop="url" />
 {{ end }}
 
+
+{{ with .OutputFormats.Get "Markdown" }}
+  <link rel="alternate" type="text/markdown" title="Markdown" href="{{ .Permalink }}" />
+{{ end }}
 
 <!-- multilingual SEO optimizations -->
 {{ if .IsTranslated }}
@@ -147,7 +159,7 @@
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $description }}" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:url" content="{{ $canonical }}" />
 
 <!-- ########## twitter others meta ############### -->
 <meta name="twitter:title" content="{{ $title }}" />
