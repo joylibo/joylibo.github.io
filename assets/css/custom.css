@@ -736,6 +736,13 @@ h1, h2, h3, h4, h5, h6,
   font-size: 0.9rem;
 }
 
+.lb-article-meta > li {
+  display: flex;
+  flex: none;
+  align-items: center;
+  white-space: nowrap;
+}
+
 .lb-article-toc-panel {
   position: sticky;
   top: 7rem;
@@ -1100,21 +1107,107 @@ h1, h2, h3, h4, h5, h6,
   overflow: hidden;
 }
 
-@media (max-width: 639px) {
+/* 手机软键盘弹出时，保留输入区，只滚动结果列表。 */
+@media (max-width: 639px), (max-height: 520px) and (pointer: coarse) {
   .lb-search-modal {
-    align-items: stretch;
-    padding: 0;
+    top: var(--search-top, 0px);
+    bottom: auto;
+    height: 100%;
+    height: var(--search-height, 100dvh);
+    padding: max(12px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .lb-search-backdrop {
+    position: fixed;
   }
 
   .lb-search-dialog {
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     max-height: 100%;
-    border: 0;
-    border-radius: 0;
+  }
+
+  .lb-search-header {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    padding: 6px 6px 6px 14px;
+  }
+
+  .lb-search-header > svg,
+  .lb-search-close svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .lb-search-header input {
+    min-width: 0;
+    flex: 1;
+    padding: 0 5px;
+    height: 44px;
+    font-size: max(16px, 1.05rem);
+    appearance: none;
+  }
+
+  .lb-search-clear,
+  .lb-search-close {
+    flex: none;
+    min-width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .lb-search-status.is-hint {
+    display: none;
+  }
+
+  .lb-search-status {
+    flex: none;
+    padding: 10px 16px;
+    color: var(--lb-text-secondary);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .lb-search-results {
-    max-height: calc(100vh - 7rem);
+    min-height: 0;
+    max-height: none;
+    padding: 0 6px 6px;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+  }
+
+  .lb-search-results:empty {
+    padding: 0;
+  }
+
+  .lb-search-result {
+    padding: 12px 10px;
+    border-radius: 0;
+    line-height: 1.45;
+  }
+
+  .lb-search-result + .lb-search-result {
+    border-top: 1px solid var(--lb-border-subtle);
+  }
+
+  .lb-search-result__meta {
+    font-size: 12px;
+  }
+
+  .lb-search-result__summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 14px;
   }
 }
 

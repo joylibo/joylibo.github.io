@@ -57,6 +57,7 @@
     const query = normalize(queryValue.trim());
     results.replaceChildren();
     selectedIndex = -1;
+    status.classList.toggle("is-hint", !query);
     if (!query) {
       status.textContent = "输入关键词，查找课程与文章";
       return;
@@ -107,7 +108,19 @@
     clearButton.hidden = input.value.length === 0;
   };
 
+  // The on-screen keyboard can shrink or shift the visible area without
+  // resizing the layout viewport. Only track it while the dialog is open.
+  const viewport = window.visualViewport;
+  const syncViewport = () => {
+    if (!viewport) return;
+    modal.style.setProperty("--search-top", `${viewport.offsetTop}px`);
+    modal.style.setProperty("--search-height", `${viewport.height}px`);
+  };
+
   const open = async () => {
+    syncViewport();
+    viewport?.addEventListener("resize", syncViewport);
+    viewport?.addEventListener("scroll", syncViewport);
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("lb-search-is-open");
@@ -117,11 +130,15 @@
       render(input.value);
     } catch (error) {
       console.error(error);
+      status.classList.remove("is-hint");
       status.textContent = "搜索索引暂时没有加载成功";
     }
   };
 
   const close = () => {
+    viewport?.removeEventListener("resize", syncViewport);
+    viewport?.removeEventListener("scroll", syncViewport);
+    if (modal.contains(document.activeElement)) document.activeElement.blur();
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("lb-search-is-open");
