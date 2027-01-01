@@ -2,55 +2,34 @@
 
 > 从零开始，建立技术直觉。
 
-本仓库是 [joylibo.github.io](https://joylibo.github.io) 的源码，基于 [Hugo](https://gohugo.io/) 构建，使用 [Hugoplate](https://github.com/zeon-studio/hugoplate) 主题，通过 GitHub Pages 部署。
+本仓库是 [李勃老师.com](https://xn--ygr25xpohxwz.com/) 的源码，基于 Hugo 和 Hugoplate 构建，另有 [GitHub Pages 镜像](https://joylibo.github.io)。
 
-## 内容方向
+## 站点内容
 
-每节课均提供文字版课件、代码示例，并链接 Bilibili / YouTube 视频。
-
-| 系列 | 技术栈 | 状态 |
-|---|---|---|
-| 零到全栈 | React · Next.js · Python · FastAPI · Linux | 录制中 |
-| 玩转 Agent | Claude Code · Cursor · AI 工作流 | 筹备中 |
-| 深度学习 | 神经网络原理 · PyTorch · LLM 原理 | 筹备中 |
-
-## 站点结构
-
-### 导航
+- 首页介绍课程系列，展示最近发布的课件和博客。玩转 Agent 和深度学习仍在筹备中。
+- 《零到全栈》按模块和课次排列，博客按时间倒序排列。
+- 「关于」介绍课程理念与学习路径。
 
 ```
-首页 | 零到全栈 | 玩转 Agent | 深度学习 | 博客 | 关于
-```
-
-### 各页面职责
-
-**首页** — 站点门面，提供各课程系列的概要信息与入口链接。设计目标：简洁、清晰、5 秒内让访客理解这个网站是什么。
-
-**零到全栈 / 玩转 Agent / 深度学习** — 各课程系列的主页，包含课程介绍、模块目录、每节课入口及对应视频链接。筹备中的系列显示预告信息与等待加入入口。
-
-**博客** — 课程之外的心得、随笔，按时间倒序排列。
-
-**关于** — 个人背景、课程理念、联系方式。
-
-### 内容目录结构
-
-```
-content/english/
+content/english/                     # 沿用原目录名，内容语言为简体中文
 ├── _index.md                        # 首页
-├── zero-to-fullstack/               # 零到全栈
-│   ├── _index.md                    # 系列主页（课程介绍 + 模块目录）
-│   └── lessons/                     # 课件文章（每节课一篇 .md）
-│       ├── 1-1-why-fullstack.md
-│       ├── 1-2-course-overview.md
-│       └── ...（共 23 节）
-├── ai-agent/                        # 玩转 Agent
-│   └── _index.md                    # 系列主页（筹备中）
-├── deep-learning/                   # 深度学习
-│   └── _index.md                    # 系列主页（筹备中）
-├── blog/                            # 博客
-└── about/                           # 关于
-    └── _index.md
+├── zero-to-fullstack/lessons/       # 课件，如 module-1-1.md
+├── blog/                            # 博客文章
+├── about/                           # 站点介绍
+├── authors/                         # 作者资料
+├── categories/                      # 分类页配置
+├── tags/                            # 标签页配置
+└── sections/                        # 首页内容片段，不单独发布
 ```
+
+## 订阅与索引
+
+生产构建会生成以下文件。
+
+- [RSS](https://xn--ygr25xpohxwz.com/index.xml) 按发布时间倒序列出课程和博客，与站内搜索共用 `config/_default/params.toml` 中的 `mainSections`。
+- [站点地图](https://xn--ygr25xpohxwz.com/sitemap.xml) 保留分类和标签入口，省略单个标签的聚合页。标签仍可浏览。
+- [文章索引](https://xn--ygr25xpohxwz.com/llms.txt) 按课程和博客组织，链接到各篇文章目录下的 `index.md`。网页是文章的规范地址。
+- [爬虫规则](https://xn--ygr25xpohxwz.com/robots.txt) 给出站点地图和文章索引的地址。
 
 ## 本地开发
 
@@ -58,13 +37,13 @@ content/english/
 
 ```bash
 # 安装依赖
-npm install
+npm ci
 
 # 启动本地预览（含热更新）
-hugo server
+npm run dev
 
-# 构建静态文件
-hugo
+# 构建生产环境静态文件
+npm run build
 ```
 
 本地预览地址：`http://localhost:1313`
@@ -84,7 +63,7 @@ hugo
 
 ## 部署
 
-推送到 `master` 分支后，GitHub Actions 自动构建并发布到 GitHub Pages。
+推送到 `master` 分支后，GitHub Actions 分别构建并发布到 Ubuntu 服务器和 GitHub Pages。
 
 ### 自托管服务器（Ubuntu / Nginx）
 
@@ -135,6 +114,16 @@ server {
 
     root /home/ubuntu/joylibo.github.io/public;
     index index.html;
+
+    location ~ \.(txt|md)$ {
+        types {
+            text/plain txt;
+            text/markdown md;
+        }
+        charset utf-8;
+        charset_types text/plain text/markdown;
+        try_files $uri =404;
+    }
 
     location / {
         try_files $uri $uri/ /index.html;

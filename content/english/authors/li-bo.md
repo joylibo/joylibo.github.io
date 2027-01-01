@@ -1,7 +1,8 @@
 ---
 title: Li Bo
 email: ""
-image: "/images/avatar.png"
+image: "/images/icon-light.svg"
+meta_image: "/images/toy-poster.png"
 description: "Zero-to-Tech 课程创作者"
 social:
   - name: bilibili

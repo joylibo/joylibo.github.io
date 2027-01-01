@@ -1,4 +1,4 @@
-{{ $sections := slice "blog" "zero-to-fullstack" }}
+{{ $sections := site.Params.mainSections }}
 {{ $pages := where site.RegularPages "Section" "in" $sections }}
 {{ $latest := first 6 $pages.ByDate.Reverse }}
 

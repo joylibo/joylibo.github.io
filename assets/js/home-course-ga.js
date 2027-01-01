@@ -1,5 +1,5 @@
 (() => {
-  const SELECTOR = "a[data-lb-ga-event]";
+  const SELECTOR = "[data-lb-ga-event]";
   const FEEDBACK_RESET_MS = 2000;
 
   const sendGaEvent = (link) => {
@@ -15,7 +15,7 @@
     const payload = {
       event_category: link.dataset.lbGaCategory || "home_course_card",
       event_label: link.dataset.lbGaLabel || link.textContent?.trim() || "",
-      link_url: link.href || "",
+      link_url: link.href || link.dataset.lbUrl || "",
       transport_type: "beacon",
     };
 

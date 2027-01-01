@@ -1,14 +1,18 @@
-home: Home
-read_more: Read More
-send: Send
-related_posts: Related Posts
-categories: Categories
-tags: Tags
-toc: Table of Contents
-share: Share
-search_input_placeholder: Search Post...
-search_no_results: No results for
-search_initial_message: Type something to search..
-search_navigate: to navigate
-search_select: to select
-search_close: to close
+home: 首页
+read_more: 阅读全文
+send: 发送
+related_posts: 继续阅读
+categories: 分类
+tags: 标签
+toc: 目录
+share: 分享
+search_input_placeholder: 搜索课程与文章
+search_no_results: 未找到相关内容
+search_initial_message: 输入关键词开始搜索
+search_navigate: 切换
+search_select: 选择
+search_close: 关闭
+menu-open: 打开菜单
+menu-close: 关闭菜单
+pagination: 分页
+pagination-arrow: 翻页

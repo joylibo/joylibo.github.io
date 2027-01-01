@@ -355,6 +355,7 @@ h1, h2, h3, h4, h5, h6,
 
 .lb-btn {
   display: inline-block;
+  cursor: pointer;
   width: 100%;
   text-align: center;
   font-size: 14px;

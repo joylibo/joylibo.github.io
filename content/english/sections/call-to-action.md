@@ -11,4 +11,5 @@ button:
 # don't create a separate page
 build:
   render: "never"
+  list: "never"
 ---

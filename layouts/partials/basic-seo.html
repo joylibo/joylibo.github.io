@@ -1,26 +1,14 @@
-<!-- checking title -->
-{{ $title := site.Title }}
-<!-- checking page meta title -->
-{{ if .Params.meta_title }}
-  {{ $title = .Params.meta_title }}
-  <!-- checking page title -->
-{{ else if .Params.title }}
-  {{ $title = .Params.title }}
+{{ $title := .Params.meta_title | default .Title | default site.Title }}
+{{ $description := .Params.meta_description | default .Description | default site.Params.metadata.description }}
+{{ if eq .Kind "term" }}
+  {{ $title = printf "%s · %s · %s" .Title (T .Data.Plural) site.Title }}
+  {{ $description = printf "浏览与「%s」相关的课程和博客文章。" .Title }}
+{{ else if eq .Kind "taxonomy" }}
+  {{ $title = printf "%s · %s" .Title site.Title }}
+  {{ $description = printf "按%s浏览课程和博客文章。" .Title }}
+{{ else if eq .Kind "404" }}
+  {{ $title = printf "页面未找到 · %s" site.Title }}
 {{ end }}
-
-
-<!-- checking description -->
-{{ $description := .Summary }}
-{{ if .Params.meta_description }}
-  {{ $description = .Params.meta_description }}
-  <!-- checking page description -->
-{{ else if .Params.description }}
-  {{ $description = .Params.description }}
-  <!-- checking page description -->
-{{ else if site.Params.metadata.description }}
-  {{ $description = site.Params.metadata.description }}
-{{ end }}
-
 
 <!-- checking og image -->
 {{ $imagePath := site.Params.metadata.image }}
@@ -36,20 +24,20 @@
   {{ $imagePath = .Params.image }}
 {{ end }}
 
-<!-- title -->
-<title>{{ $title }}</title>
-
 <!-- meta noindex -->
-{{ if .Param "noindex" }}
+{{ if or (eq .Kind "404") (.Param "noindex") }}
   <meta name="robots" content="noindex,nofollow" />
 {{ end }}
 
 
 <!-- meta canonical -->
 {{ $canonical := .Permalink }}
-{{ if and .IsSection (in (slice "blog" "zero-to-fullstack") .Section) }}
+{{ if and .IsSection (in site.Params.mainSections .Section) }}
   {{ $pager := partial "section-pager.html" . }}
   {{ $canonical = $pager.URL | absURL }}
+  {{ if gt $pager.PageNumber 1 }}
+    {{ $title = printf "%s · 第 %d 页" $title $pager.PageNumber }}
+  {{ end }}
 {{ end }}
 {{ with .Params.canonical }}
   {{ $canonical = . | absURL }}
@@ -59,6 +47,10 @@
 {{ end }}
 
 
+<title>{{ $title }}</title>
+{{ with site.Home.OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}" />
+{{ end }}
 {{ with .OutputFormats.Get "Markdown" }}
   <link rel="alternate" type="text/markdown" title="Markdown" href="{{ .Permalink }}" />
 {{ end }}
@@ -91,74 +83,30 @@
 {{ end }}
 
 
-<!-- ######### OpenGraph and Twitter image meta ############## -->
-
-<!-- check cdn/static image -->
-{{ if or (hasPrefix $imagePath "http") (fileExists (add `static/` (string $imagePath))) }}
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="{{ $imagePath | absURL }}" />
-  <meta property="og:image" content="{{ $imagePath | absURL }}" />
-{{ else }}
-  <!-- check cdn/static image -->
-
-  <!-- content and assets image path variable -->
-  {{ $contentImage:= .Resources.GetMatch (printf "*%s*" $imagePath) }}
-  {{ $assetImage:= fileExists (add `assets/` (string $imagePath)) }}
-
-
-  <!-- check image existence -->
-  {{ if or $contentImage $assetImage }}
-    <!-- content or assets folder detection -->
-    {{ if $contentImage }}
-      {{ .Scratch.Set "image-exists" $contentImage }}
-    {{ else if $assetImage }}
-      {{ .Scratch.Set "image-exists" (resources.Get $imagePath) }}
-    {{ end }}
-
-    {{ $image:= .Scratch.Get "image-exists" }}
-
-
-    <!-- image extension -->
-    {{ $imageExt:= path.Ext $image }}
-
-
-    <!-- If not SVG  -->
-    {{ if ne $imageExt `.svg` }}
-      {{ $imageWidth := $image.Width }}
-      {{ $imageHeight := $image.Height }}
-      {{ if (and (gt $imageWidth 144) (gt $imageHeight 144)) }}
-        <meta property="og:image" content="{{ $image.Permalink }}" />
-        <meta name="twitter:image" content="{{ $image.Permalink }}" />
-        <meta
-          name="twitter:card"
-          content="{{- if (and (gt $imageWidth 300) (gt $imageHeight 157) (not (eq $imageWidth $imageHeight))) -}}summary_large_image{{- else -}}summary{{- end -}}" />
-      {{ end }}
-      <!-- /if image gt 144px -->
-      <meta property="og:image:width" content="{{ $imageWidth }}" />
-      <meta property="og:image:height" content="{{ $imageHeight }}" />
-    {{ end }}
-
-
-    <!-- /if not svg -->
-    <meta
-      property="og:image:type"
-      content="image/{{- if eq $imageExt `.svg` -}}
-        svg+xml
-      {{- else -}}
-        {{- replaceRE `^jpg$` `jpeg` $imageExt -}}
-      {{- end -}}" />
+{{/* Share images can come from static/, a page bundle or the asset pipeline. */}}
+{{ $image := .Resources.GetMatch $imagePath | default (resources.Get $imagePath) }}
+{{ $imageURL := $imagePath | absURL }}
+{{ if $image }}
+  {{ $imageURL = $image.Permalink }}
+  {{ if ne $image.MediaType.SubType "svg" }}
+    <meta property="og:image:width" content="{{ $image.Width }}" />
+    <meta property="og:image:height" content="{{ $image.Height }}" />
   {{ end }}
-
-
-  <!-- /if image exist -->
+  <meta property="og:image:type" content="{{ $image.MediaType.Type }}" />
 {{ end }}
-<!-- /check cdn/static image -->
-<!-- ######### /OpenGraph and Twitter image meta ############## -->
+<meta property="og:image" content="{{ $imageURL }}" />
+<meta name="twitter:image" content="{{ $imageURL }}" />
+<meta name="twitter:card" content="summary_large_image" />
 
 <!-- ######### OpenGraph others meta ############## -->
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $description }}" />
-<meta property="og:type" content="website" />
+{{ if and .IsPage (in site.Params.mainSections .Section) }}
+  <meta property="og:type" content="article" />
+  {{ with .PublishDate }}<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}" />{{ end }}
+{{ else }}
+  <meta property="og:type" content="website" />
+{{ end }}
 <meta property="og:url" content="{{ $canonical }}" />
 
 <!-- ########## twitter others meta ############### -->
@@ -167,7 +115,4 @@
 
 {{ with site.Params.metadata.twitter }}
   <meta name="twitter:site" content="@{{ . }}" />
-{{ end }}
-{{ with site.Params.metadata.author }}
-  <meta name="twitter:creator" content="@{{ . }}" />
 {{ end }}

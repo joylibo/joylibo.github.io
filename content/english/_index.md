@@ -21,7 +21,7 @@ courses:
     - title: "零到全栈"
       status: "录制中"
       status_active: true
-      description: "从完全零基础出发，用 8 个模块、39 节课，带你把第一个全栈项目从本地跑到公网上线。"
+      description: "从完全零基础出发，用 8 个模块，带你把第一个全栈项目从本地跑到公网上线。"
       tech:
         - "React"
         - "Next.js"

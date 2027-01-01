@@ -1,6 +1,6 @@
-################ English language ##################
+# Keep the existing language key for the content path and menu files.
 [en]
-languageName = "En"
-languageCode = "en-us"
+languageName = "简体中文"
+languageCode = "zh-CN"
 contentDir = "content/english"
 weight = 1

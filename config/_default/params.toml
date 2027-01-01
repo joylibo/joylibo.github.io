@@ -13,9 +13,7 @@ navbar_fixed = true
 theme_switcher = true
 theme_default = "system" # available options [light/dark/system]
 # Main Sections
-mainSections = ["blog"]
-# contact form action
-contact_form_action = "#" # contact form works with [https://airform.io/] or [https://formspree.io]
+mainSections = ["blog", "zero-to-fullstack"]
 # google tag manager, see https://developers.google.com/tag-manager/
 google_tag_manager = "" # example: G-XXXXXXXXXX
 google_adsense = ""     # example: ca-pub-xxxxxxxxxxxxxxxx
@@ -41,7 +39,6 @@ link = "https://space.bilibili.com/427191943"
 [search]
 enable = true
 primary_color = "#121212"
-include_sections = ["blog", "zero-to-fullstack"]
 show_image = false
 show_description = true
 show_tags = false
@@ -54,7 +51,7 @@ empty_results_placeholder = "输入关键词，查找课程与文章"
 [announcement]
 enable = false
 expire_days = 7
-content = "<span class='text-center block'>♥️ Loving Hugoplate? <a class='underline' href='https://github.com/zeon-studio/hugoplate' target='_blank' rel='noopener'>Please ⭐️ on Github</a></span>"
+content = ""
 
 # seo meta data for OpenGraph / Twitter Card
 # seo module: https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/basic-seo
@@ -63,7 +60,7 @@ keywords = ["李勃老师", "全栈开发", "深度学习", "AI Agent", "零基�
 description = "从零开始，建立技术直觉。零基础全栈开发、深度学习、AI Agent 系列课程。"
 author = "李勃"
 twitter = ""
-image = "images/og-image.png"
+image = "images/toy-poster.png"
 
 
 # site verifications
@@ -91,19 +88,8 @@ js_url = 'https://cdn.jsdelivr.net/npm/mermaid@latest/dist/mermaid.esm.min.mjs'
 [widgets]
 sidebar = ["categories", "tags"]
 
-
-# google map
 [google_map]
 enable = false
-map_api_key = "AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"
-map_latitude = "51.5223477"
-map_longitude = "-0.1622023"
-map_marker = "images/marker.png"
 
-
-# Subscription
 [subscription]
 enable = false
-# mailchimp subsciption
-mailchimp_form_action = "https://gmail.us4.list-manage.com/subscribe/post?u=463ee871f45d2d93748e77cad&amp;id=a0a2c6d074" # replace this url with yours
-mailchimp_form_name = "b_463ee871f45d2d93748e77cad_a0a2c6d074"

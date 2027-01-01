@@ -52,7 +52,8 @@
       {{ partial "article-toc" . }}
     </div>
 
-    {{ $related := .Site.RegularPages.Related . | first 3 }}
+    {{ $articles := where site.RegularPages "Section" "in" site.Params.mainSections }}
+    {{ $related := $articles.Related . | first 3 }}
     {{ with $related }}
       <section class="lb-related-section">
         <h2 class="h3 mb-8">继续阅读</h2>

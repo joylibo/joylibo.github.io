@@ -4,6 +4,7 @@ meta_title: "关于"
 description: "李勃老师的课程理念与学习路径说明"
 image: "/images/feature1.webp"
 layout: "about"
+outputs: ["HTML"]
 draft: false
 ---
 
@@ -53,6 +54,6 @@ AI 可以生成代码，但产品仍然需要被理解、组织、运行和维�
 课程的主要发布渠道是 Bilibili。  
 这个网站是课程体系的一部分，重点承载文字说明、结构化笔记、代码与资源索引，帮助你把视频内容真正转化为可复用的学习资产。
 
-如果你愿意，也欢迎从博客首页开始，先看第一篇文章：
+如果你刚开始学习，可以从《零到全栈》的第一节读起。
 
-[为什么在 AI 时代还要学全栈开发](/blog/why-learn-fullstack-in-ai-era/)
+[为什么在 AI 时代还要学全栈开发？](/zero-to-fullstack/lessons/module-1-1/)
