@@ -1419,6 +1419,7 @@ h1, h2, h3, h4, h5, h6,
     font-size: 1rem;
   }
 
+  .lb-about__bio p,
   .lb-about .content p {
     text-wrap: wrap;
     text-align: justify;
