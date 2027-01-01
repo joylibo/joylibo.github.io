@@ -1373,7 +1373,12 @@ h1, h2, h3, h4, h5, h6,
 
 .lb-about__bio {
   align-self: end;
-  text-wrap: pretty;
+}
+
+.lb-about__bio p,
+.lb-about .content p {
+  text-wrap: wrap;
+  text-align: justify;
 }
 
 .lb-about__bio p + p {
@@ -1392,11 +1397,11 @@ h1, h2, h3, h4, h5, h6,
 
 .lb-about .content p {
   margin: 0 0 1rem;
-  text-wrap: pretty;
 }
 
 .lb-about .content a {
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   color: var(--lb-accent);
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1px;
@@ -1417,16 +1422,5 @@ h1, h2, h3, h4, h5, h6,
   .lb-about__bilibili {
     margin-top: 0.75rem;
     font-size: 1rem;
-  }
-
-  .lb-about__bio p,
-  .lb-about .content p {
-    text-wrap: wrap;
-    text-align: justify;
-  }
-
-  .lb-about .content a {
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
 }
