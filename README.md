@@ -33,13 +33,15 @@ content/english/                     # 沿用原目录名，内容语言为简�
 
 ## 搜索与分享
 
-首页、课程、博客和关于页在构建时自动生成 1200 × 630 的 JPEG 分享图。安装依赖时，`postinstall` 会将仓库里的霞鹜文楷解压为 `assets/share-font.ttf`。这个文件仅用于生成图片，不随网站发布。更新依赖后请先运行一次 `npm ci`。
+网站提供两种比例的分享图。微信等使用方形缩略图的场景，标题由卡片单独显示，因此 `og:image` 使用不带文字的方图。首页和课程用小恐龙，博客和关于页用个人肖像。X 大图卡片和搜索结构化数据继续使用 1200 × 630 的横版文章封面。
+
+安装依赖时，`postinstall` 会将仓库里的霞鹜文楷解压为 `assets/share-font.ttf`。这个文件仅用于生成图片，不随网站发布。更新依赖后请先运行一次 `npm ci`。
 
 写文章时，默认沿用文章标题和简介。如需单独调整，可在 Markdown 文件头部选填以下字段。
 
 - `meta_title` 和 `meta_description` 调整搜索和分享用的标题与摘要。站名和课次由模板添加。
-- `share_title` 只调整分享图中的标题。长标题可以用双引号和 `\n` 指定换行，例如 `share_title: "把存储从 SQLite\n切换到 PostgreSQL"`。
-- `meta_image` 指定自备的分享图路径，替代自动生成的图片。`meta_image_alt` 可补充图片说明。
+- `share_title` 只调整横版封面中的标题。长标题可以用双引号和 `\n` 指定换行，例如 `share_title: "把存储从 SQLite\n切换到 PostgreSQL"`。
+- `meta_image` 指定自备的分享图路径，同时替代方图和横版封面。`meta_image_alt` 可补充图片说明。
 
 ## 本地开发
 

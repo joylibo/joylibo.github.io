@@ -103,15 +103,29 @@
 {{ with $image }}{{ $imageURL = .Permalink }}{{ end }}
 <meta property="og:site_name" content="{{ site.Title }}" />
 <meta property="og:locale" content="zh_CN" />
-<meta property="og:image" content="{{ $imageURL }}" />
-{{ with $image }}
+{{/* Small link previews crop to a square. Keep the wide card for X and JSON-LD. */}}
+{{ $ogImage := $image }}
+{{ $ogAlt := $alt }}
+{{ if and $useCard (ne hugo.Environment "toy") }}
+  {{ if in (slice "blog" "about") .Section }}
+    {{ $ogImage = (resources.Get "images/libo-portrait.webp").Crop "600x600 Right jpg q90" }}
+    {{ $ogAlt = "李勃和肩上的两只玄凤鹦鹉" }}
+  {{ else }}
+    {{ $ogImage = (resources.Get "images/toy-poster.png").Crop "700x700 Center jpg q90" }}
+    {{ $ogAlt = "在电脑前写代码的小恐龙" }}
+  {{ end }}
+{{ end }}
+{{ $ogURL := $imageURL }}
+{{ with $ogImage }}{{ $ogURL = .Permalink }}{{ end }}
+<meta property="og:image" content="{{ $ogURL }}" />
+{{ with $ogImage }}
   {{ if ne .MediaType.SubType "svg" }}
     <meta property="og:image:width" content="{{ .Width }}" />
     <meta property="og:image:height" content="{{ .Height }}" />
   {{ end }}
   <meta property="og:image:type" content="{{ .MediaType.Type }}" />
 {{ end }}
-<meta property="og:image:alt" content="{{ $alt }}" />
+<meta property="og:image:alt" content="{{ $ogAlt }}" />
 <meta name="twitter:image" content="{{ $imageURL }}" />
 <meta name="twitter:image:alt" content="{{ $alt }}" />
 <meta name="twitter:card" content="summary_large_image" />
