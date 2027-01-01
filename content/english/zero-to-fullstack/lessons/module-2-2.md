@@ -1,6 +1,7 @@
 ---
 title: "模块 2.2：终端与Linux直觉"
-meta_title: ""
+meta_title: "终端入门与 Linux 常用命令"
+meta_description: "在终端里查看当前位置、切换目录、创建和删除文件，理解命令、路径和文件管理器之间的关系。"
 description: "终端本质上只是另一种和电脑交互的方式。"
 date: 2026-04-11T00:00:00+08:00
 image: "/images/module-2-2.webp"

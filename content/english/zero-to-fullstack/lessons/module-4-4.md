@@ -1,6 +1,7 @@
 ---
 title: "模块 4.4：让数据驱动界面"
-meta_title: ""
+meta_title: "用 React 状态驱动界面更新"
+meta_description: "通过 React 项目理解数据与界面的分离，了解如何用状态更新页面、用 URL 管理路由，以及从外部获取数据。"
 description: "让数据决定页面显示什么，而不是手动修改页面上的每个元素。"
 date: 2026-06-26T00:00:00+08:00
 image: "/images/module-4-4.webp"

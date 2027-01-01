@@ -1,6 +1,7 @@
 ---
 title: "模块 7.2：常驻与同源——systemd 与 Nginx 反向代理"
 meta_title: ""
+share_title: "常驻与同源\nsystemd 与 Nginx\n反向代理"
 description: "使用 systemd 和 Nginx 反向代理，用更优雅的方式实现 zero-to-tech 项目的部署，便于后续维护。"
 date: 2026-10-06T00:00:00+08:00
 categories: ["部署与运维上线"]

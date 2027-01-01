@@ -1,6 +1,7 @@
 ---
 title: "模块 7.5：把存储从 SQLite 切换到 PostgreSQL"
 meta_title: ""
+share_title: "把存储从 SQLite\n切换到 PostgreSQL"
 description: "把已上线的文字实验室从 SQLite 切换到 PostgreSQL 16。先在本地彩排，再在线上迁移历史记录、核对数据并恢复服务。"
 date: 2026-11-22T00:00:00+08:00
 categories: ["部署与运维上线"]

@@ -1,0 +1,53 @@
+{{/* Page titles stay intact in HTML. Long headlines may specify share_title with line breaks. */}}
+{{ $font := resources.Get "share-font.ttf" }}
+{{ $lesson := and .IsPage (eq .Section "zero-to-fullstack") }}
+{{ $personal := or (eq .Section "blog") (eq .Section "about") }}
+{{ $label := "计算机技术课程与博客" }}
+{{ $text := "从零开始，\n建立技术直觉" }}
+{{ if $lesson }}
+  {{ $label = printf "零到全栈   /   %s" (index (split .Title "：") 0) }}
+  {{ $text = replaceRE "^模块 [0-9.]+：" "" .Title }}
+{{ else if eq .Section "zero-to-fullstack" }}
+  {{ $label = "系列课程" }}
+  {{ $text = "零到全栈" }}
+{{ else if $personal }}
+  {{ $label = "个人博客" }}
+  {{ $text = .Title }}
+  {{ if eq .Section "about" }}
+    {{ $label = "关于我" }}
+    {{ $text = "故籍豫东，\n长居岭南" }}
+  {{ else if .IsSection }}
+    {{ $text = "技术与创作随笔" }}
+  {{ end }}
+{{ end }}
+{{/* Break long headlines at a subtitle boundary before reducing the font size. */}}
+{{ if gt (strings.RuneCount $text) 10 }}
+  {{ $text = replaceRE "^(.{3,}?) *(——|：|，) *(.{3,})$" "$1\n$3" $text }}
+{{ end }}
+{{ $text = .Params.share_title | default $text }}
+{{ $lines := split $text "\n" }}
+{{ $size := 72 }}
+{{ range $lines }}
+  {{/* Reserve a full cell for CJK and a little over half for Latin text. */}}
+  {{ $wide := strings.RuneCount (replaceRE "[[:ascii:]]" "" .) }}
+  {{ $units := add (mul 10 $wide) (mul 6 (sub (strings.RuneCount .) $wide)) }}
+  {{ $size = math.Min $size (div 5900 (math.Max 1 $units)) | int }}
+{{ end }}
+{{ $y := sub 300 (div (mul (len $lines) (add $size 18)) 2) }}
+{{ $art := (resources.Get "images/banner.webp").Crop "760x553 Center" }}
+{{ $art = $art.Resize "492x png" }}
+{{ $x := 678 }}
+{{ if $personal }}
+  {{ $art = (resources.Get "images/libo-portrait.webp").Fill "420x420 Right png" }}
+  {{ $art = $art.Filter (images.Mask (resources.Get "images/share/mask.png")) }}
+  {{ $x = 715 }}
+{{ end }}
+{{ $card := (resources.Get "images/share/paper.png").Filter
+    (images.Overlay $art $x (div (sub 630 $art.Height) 2))
+    (images.Text $label (dict "font" $font "size" 36 "x" 151 "y" 82 "color" "#286F63"))
+    (images.Text $text (dict "font" $font "size" $size "x" 72 "y" $y "linespacing" 18 "color" "#16251F"))
+    (images.Overlay ((resources.Get "images/site-icon.png").Resize "84x84") 58 489)
+    (images.Text site.Title (dict "font" $font "size" 38 "x" 148 "y" 505 "color" "#286F63"))
+    (images.Process "jpg q90")
+}}
+{{ return $card }}

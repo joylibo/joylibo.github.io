@@ -1,6 +1,7 @@
 ---
 title: "模块 1.3：课前准备"
-meta_title: ""
+meta_title: "全栈开发入门前的电脑与系统准备"
+meta_description: "零基础能跟上这门课吗？用 Mac、Windows 或 Linux 各需要准备什么？这篇课前说明帮你选好开发环境。"
 description: "让你能够顺利开始，而不是在真正开始之前就被各种问题打断。"
 date: 2026-04-01T00:00:00+08:00
 image: "/images/module-1-3.webp"

@@ -20,7 +20,8 @@
     "project-setup": "node ./scripts/projectSetup.js",
     "theme-setup": "node ./scripts/themeSetup.js",
     "update-theme": "node ./scripts/themeUpdate.js",
-    "format": "prettier -w ."
+    "format": "prettier -w .",
+    "postinstall": "woff2_decompress.js scripts/fonts-src/LXGWWenKai-Medium.woff2 assets/share-font.ttf"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.2.1",
@@ -31,6 +32,7 @@
     "prettier-plugin-go-template": "0.0.15",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwind-bootstrap-grid": "^7.0.0",
-    "tailwindcss": "^4.2.1"
+    "tailwindcss": "^4.2.1",
+    "wawoff2": "2.0.1"
   }
 }

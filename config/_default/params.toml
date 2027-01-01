@@ -1,6 +1,6 @@
 #################### default parameters ############################
 # favicon module: https://github.com/gethugothemes/hugo-modules/tree/master/images#favicon-implementation
-favicon = "images/favicon.svg"
+favicon = "images/site-icon.png"
 # logo module: https://github.com/gethugothemes/hugo-modules/tree/master/images#logo-implementation
 logo = "images/logo.svg"
 logo_darkmode = "images/logo-dark.svg"
@@ -57,7 +57,7 @@ content = ""
 # seo module: https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/basic-seo
 [metadata]
 keywords = ["李勃老师", "全栈开发", "深度学习", "AI Agent", "零基础", "编程教程"]
-description = "从零开始，建立技术直觉。零基础全栈开发、深度学习、AI Agent 系列课程。"
+description = "李勃老师的个人技术网站。跟着《零到全栈》的文字版课件，从第一个网页开始，学习前端、后端、数据库和服务器部署，亲手把一个应用发布到互联网上。这里也有我关于 AI、软件开发和内容创作的思考。"
 author = "李勃"
 twitter = ""
 image = "images/toy-poster.png"

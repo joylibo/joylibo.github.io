@@ -1,6 +1,7 @@
 ---
 title: "模块 2.3：互联网是怎么工作的"
 meta_title: ""
+meta_description: "从浏览器打开一个 HTML 文件说起，理解网页、服务器、域名、DNS、IP 地址和端口在一次访问中分别起什么作用。"
 description: "网页不是凭空出现的。浏览器里看到的东西，总得先来自某个地方。"
 date: 2026-04-12T00:00:00+08:00
 image: "/images/module-2-3.webp"

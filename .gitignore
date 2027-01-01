@@ -9,3 +9,6 @@ resources/
 
 # macOS Finder 元数据（不带斜杠，任意层级的子目录都会匹配）
 .DS_Store
+
+# Hugo builds social previews from the local WenKai font
+/assets/share-font.ttf

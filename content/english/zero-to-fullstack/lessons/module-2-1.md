@@ -1,6 +1,7 @@
 ---
 title: "模块 2.1：认识你的电脑"
-meta_title: ""
+meta_title: "文件、路径与 VS Code 入门"
+meta_description: "认识文件扩展名、绝对路径和相对路径，安装 VS Code，学会在自己的电脑上找到、打开和编辑代码文件。"
 description: '你当然会用电脑，但“会用软件”和“会在电脑里工作”，不是一回事。'
 date: 2026-04-11T00:00:00+08:00
 image: "/images/module-2-1.webp"

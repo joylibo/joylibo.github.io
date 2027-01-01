@@ -1,6 +1,7 @@
 ---
 title: "模块 2.4：准备好云服务器"
-meta_title: ""
+meta_title: "云服务器入门：SSH 登录与 Nginx 安装"
+meta_description: "租用云服务器，通过 SSH 连接 Ubuntu，安装 Nginx，再用浏览器访问并修改服务器上的第一个网页。"
 description: "上一节讲的那些概念——服务器、IP、端口——这一节全部亲手体验一遍。"
 date: 2026-04-18T00:00:00+08:00
 image: "/images/module-2-4.webp"

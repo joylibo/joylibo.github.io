@@ -1,6 +1,7 @@
 ---
 title: "模块 3.1：前端基础——HTML"
-meta_title: ""
+meta_title: "第一个网页：HTML、CSS 和 JavaScript"
+meta_description: "从一个 HTML 文件开始，给网页加上样式和交互，看看 HTML、CSS 和 JavaScript 如何分工。"
 description: "代码能跑起来的那一刻，比任何解释都有说服力。"
 date: 2026-04-29T00:00:00+08:00
 image: "/images/module-3-1.jpg"

@@ -1,0 +1,32 @@
+{{ $p := .page }}
+{{ $person := dict "@type" "Person" "@id" (absURL "about/#person") "name" site.Params.metadata.author "url" (absURL "about/") }}
+{{ $site := dict "@type" "WebSite" "@id" (absURL "#website") "name" site.Title "url" site.Home.Permalink "inLanguage" "zh-CN" }}
+{{ $item := dict "url" .url "description" .description "image" .image "name" $p.Title }}
+{{ $graph := slice }}
+{{ if $p.IsHome }}
+  {{ $item = merge $site (dict "author" $person "description" .description "image" .image) }}
+{{ else if eq $p.Section "about" }}
+  {{ $person = merge $person (dict "image" (absURL $p.Params.image) "sameAs" (slice site.Params.navigation_button.link) "alternateName" site.Title) }}
+  {{ $item = merge $item (dict "@type" "ProfilePage" "mainEntity" $person) }}
+{{ else if $p.IsSection }}
+  {{ if ne .url $p.Permalink }}
+    {{ $item = merge $item (dict "@type" "CollectionPage" "isPartOf" $p.Permalink "inLanguage" "zh-CN") }}
+  {{ else if eq $p.Section "zero-to-fullstack" }}
+    {{ $item = merge $item (dict "@type" "Course" "provider" $person "inLanguage" "zh-CN") }}
+  {{ else }}
+    {{ $item = merge $item (dict "@type" "Blog" "author" $person "inLanguage" "zh-CN") }}
+  {{ end }}
+{{ else }}
+  {{ $section := $p.FirstSection }}
+  {{ $kind := cond (eq $p.Section "blog") "BlogPosting" "Article" }}
+  {{ $item = merge $item (dict "@type" $kind "headline" $p.Title "author" $person
+      "datePublished" ($p.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "mainEntityOfPage" .url "inLanguage" "zh-CN" "articleSection" $section.Title) }}
+  {{ $crumbs := slice
+    (dict "@type" "ListItem" "position" 1 "name" site.Title "item" site.Home.Permalink)
+    (dict "@type" "ListItem" "position" 2 "name" $section.Title "item" $section.Permalink)
+    (dict "@type" "ListItem" "position" 3 "name" $p.Title "item" .url) }}
+  {{ $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) }}
+{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" ($graph | append $item) | jsonify | safeJS }}</script>

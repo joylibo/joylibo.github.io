@@ -1,6 +1,7 @@
 ---
 title: "做UP主的第一年：关于涨粉、赚钱和成功的思考"
 meta_title: "做UP主的第一年：关于涨粉、赚钱和成功的思考"
+share_title: "做UP主的第一年\n关于涨粉、赚钱\n和成功的思考"
 description: "一位同学祝我早日成功，成为百万UP主。做了大半年视频，我也一直在想，粉丝涨到多少、赚到多少钱，才算成功？"
 date: 2026-12-31T16:14:59+08:00
 image: "/images/libo-portrait.webp"

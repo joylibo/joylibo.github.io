@@ -31,6 +31,16 @@ content/english/                     # 沿用原目录名，内容语言为简�
 - [文章索引](https://xn--ygr25xpohxwz.com/llms.txt) 按课程和博客组织，链接到各篇文章目录下的 `index.md`。网页是文章的规范地址。
 - [爬虫规则](https://xn--ygr25xpohxwz.com/robots.txt) 给出站点地图和文章索引的地址。
 
+## 搜索与分享
+
+首页、课程、博客和关于页在构建时自动生成 1200 × 630 的 JPEG 分享图。安装依赖时，`postinstall` 会将仓库里的霞鹜文楷解压为 `assets/share-font.ttf`。这个文件仅用于生成图片，不随网站发布。更新依赖后请先运行一次 `npm ci`。
+
+写文章时，默认沿用文章标题和简介。如需单独调整，可在 Markdown 文件头部选填以下字段。
+
+- `meta_title` 和 `meta_description` 调整搜索和分享用的标题与摘要。站名和课次由模板添加。
+- `share_title` 只调整分享图中的标题。长标题可以用双引号和 `\n` 指定换行，例如 `share_title: "把存储从 SQLite\n切换到 PostgreSQL"`。
+- `meta_image` 指定自备的分享图路径，替代自动生成的图片。`meta_image_alt` 可补充图片说明。
+
 ## 本地开发
 
 **前置要求：** 已安装 [Hugo](https://gohugo.io/installation/)（extended 版本）和 Node.js
@@ -115,6 +125,21 @@ server {
     root /home/ubuntu/joylibo.github.io/public;
     index index.html;
 
+    error_page 404 /404.html;
+
+    location = /manifest.webmanifest {
+        types { application/manifest+json webmanifest; }
+        try_files $uri =404;
+    }
+
+    location ~ ^(?<article_path>/(?:blog|zero-to-fullstack/lessons)/[a-z0-9_-]+/)index\.md$ {
+        types { text/markdown md; }
+        charset utf-8;
+        charset_types text/markdown;
+        add_header Link '<https://xn--ygr25xpohxwz.com$article_path>; rel="canonical"';
+        try_files $uri =404;
+    }
+
     location ~ \.(txt|md)$ {
         types {
             text/plain txt;
@@ -126,7 +151,7 @@ server {
     }
 
     location / {
-        try_files $uri $uri/ /index.html;
+        try_files $uri $uri/ =404;
     }
 }
 ```

@@ -1,6 +1,7 @@
 ---
 title: "模块 1.1：为什么在 AI 时代还要学全栈开发？"
 meta_title: ""
+share_title: "为什么在 AI 时代\n还要学全栈开发？"
 description: "先回答一个问题：今天 AI 已经越来越会写代码了，人为什么还要学习全栈开发？"
 date: 2026-04-03T00:00:00+08:00
 image: "/images/module-1-1.webp"
