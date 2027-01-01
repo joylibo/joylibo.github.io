@@ -1,15 +1,17 @@
 {{ define "main" }}
-  <section class="section-sm">
-    <div class="container">
-      <div class="row justify-center">
-        <div class="md:col-10 lg:col-8">
-          {{ if .Params.image }}
-            {{ partial "image" (dict "Src" .Params.image "Context" .Page "Alt" .Title "Class" "mx-auto rounded mb-6" ) }}
-          {{ end }}
-          <h1 class="h3 mb-6">{{ .Title }}</h1>
-          <div class="content">{{ .Content }}</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <article class="lb-about">
+    {{ $profile := .Params.profile }}
+    {{ $portrait := resources.Get (strings.TrimPrefix "/" .Params.image) }}
+    <header class="lb-about__profile">
+      <h1 class="sr-only">{{ .Title }}</h1>
+      <img class="lb-about__portrait" src="{{ $portrait.RelPermalink }}"
+           width="{{ $portrait.Width }}" height="{{ $portrait.Height }}"
+           alt="{{ $profile.image_alt }}" fetchpriority="high">
+      <div class="lb-about__bio">{{ .RenderString (dict "display" "block") $profile.bio }}</div>
+      <a class="lb-text-link lb-about__bilibili" href="{{ site.Params.navigation_button.link }}">
+        我的 B 站主页 <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <div class="content">{{ .Content }}</div>
+  </article>
 {{ end }}
