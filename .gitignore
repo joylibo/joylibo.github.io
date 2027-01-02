@@ -12,3 +12,6 @@ resources/
 
 # Hugo builds social previews from the local WenKai font
 /assets/share-font.ttf
+
+# Vercel CLI local project association
+/.vercel/

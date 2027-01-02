@@ -109,7 +109,16 @@ npm run build
 
 ## 部署
 
-推送到 `master` 分支后，GitHub Actions 分别构建并发布到 Ubuntu 服务器和 GitHub Pages。
+Vercel 只用于验收测试；Ubuntu 自托管网站和 GitHub Pages 是正式发布目标。只有推送到 `master` 分支，或在该分支手动运行对应工作流，才会触发正式站发布。
+
+### 测试与验收（Vercel Preview）
+
+1. 从最新的 `master` 创建 `preview/<主题>` 分支，在该分支修改和提交。
+2. 需要验收时才推送这条分支，例如 `git push -u origin preview/navigation`，等待 Vercel Preview 构建。其他分支（包括 `master`）不自动触发 Vercel。
+3. 验收时使用该次部署的唯一 URL，而非总是指向最新版本的分支 URL。预览使用与正式站一致的 Hugo Extended 版本、构建命令和回归检查，但绑定独立的预览域名，禁止索引并关闭正式站 GA 统计。
+4. 验收通过后将已验收的提交合入 `master`（如果之后有源码变更，先重新验收）。GitHub Actions 只发布正式站，不会再触发 Vercel 构建。保留分支直到正式发布验证成功，再按需清理。
+
+`vercel.json` 仅启用 `preview/**` 的 Git 自动部署，且预览构建脚本拒绝 Vercel 的 Production 环境。三种构建共用 `npm run check:site`（目录、搜索、图片、第三方资源、对比度），全部通过后才部署。Toy 仍按原有独立流程构建。
 
 ### 自托管服务器（Ubuntu / Nginx）
 

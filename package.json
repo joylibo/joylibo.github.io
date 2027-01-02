@@ -28,7 +28,8 @@
     "diagrams:prepare": "node scripts/prepare-mermaid.mjs",
     "diagrams:generate": "node scripts/prepare-mermaid.mjs --force",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:third-party": "node scripts/check-third-party.mjs"
+    "check:third-party": "node scripts/check-third-party.mjs",
+    "check:site": "npm run check:roadmap && npm run check:search && npm run check:images && npm run check:third-party && npm run check:contrast"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.2.1",
