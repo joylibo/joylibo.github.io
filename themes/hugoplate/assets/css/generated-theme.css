@@ -6,14 +6,14 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #2E7A6E;
+  --color-primary: #296F63;
   --color-body: #F2F1EA;
   --color-border: #E2E0D6;
   --color-light: #F8F7F2;
   --color-dark: #151613;
   --color-text: #57615A;
   --color-text-dark: #151613;
-  --color-text-light: #868F88;
+  --color-text-light: #5F6A61;
 
   /* === Darkmode Colors === */
   --color-darkmode-primary: #4DB8A8;
@@ -23,7 +23,7 @@
   --color-darkmode-dark: #EDECEA;
   --color-darkmode-text: #9DA89F;
   --color-darkmode-text-dark: #EDECEA;
-  --color-darkmode-text-light: #6B756D;
+  --color-darkmode-text-light: #8A978E;
 
   /* === Font Families === */
   --font-primary: LXGW WenKai, serif;

@@ -144,6 +144,9 @@ lazy = false
 link = "js/article-tools.js"
 lazy = false
 [[params.plugins.js]]
+link = "js/header-accessibility.js"
+lazy = false
+[[params.plugins.js]]
 link = "js/home-course-ga.js"
 lazy = false
 [[params.plugins.js]]

@@ -318,6 +318,7 @@
     viewport?.addEventListener("resize", syncViewport);
     viewport?.addEventListener("scroll", syncViewport);
     modal.classList.add("is-open");
+    modal.inert = false;
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("lb-search-is-open");
     input.focus();
@@ -337,6 +338,7 @@
     if (modal.contains(document.activeElement)) document.activeElement.blur();
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+    modal.inert = true;
     document.body.classList.remove("lb-search-is-open");
     previousFocus?.focus?.();
     previousFocus = null;
@@ -358,10 +360,32 @@
       if (link) { event.preventDefault(); link.click(); }
     }
   });
+  const focusables = () => [...modal.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), [tabindex]'
+  )].filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
+  document.addEventListener("focusin", (event) => {
+    if (modal.classList.contains("is-open") && !modal.contains(event.target)) input.focus();
+  });
   document.addEventListener("keydown", (event) => {
     if (event.isComposing) return;
-    if (event.key === "Escape" && modal.classList.contains("is-open")) close();
+    const isOpen = modal.classList.contains("is-open");
+    if (event.key === "Escape" && isOpen) {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (isOpen && event.key === "Tab") {
+      const elements = focusables();
+      const first = elements[0], last = elements[elements.length - 1];
+      if (first && event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (first && !event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    }
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      // Do not open another modal behind an already open mobile TOC or image dialog.
+      if (document.body.classList.contains("lb-toc-is-open") || document.querySelector("dialog[open]")) return;
       event.preventDefault();
       open();
     }

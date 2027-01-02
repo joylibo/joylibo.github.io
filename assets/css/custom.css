@@ -82,14 +82,21 @@ h1, h2, h3, h4, h5, h6,
 
   --lb-text-primary:    #151613;  /* 墨近黑 */
   --lb-text-secondary:  #57615A;  /* 橄榄灰 */
-  --lb-text-tertiary:   #868F88;  /* 石板灰 */
+  --lb-text-tertiary:   #5F6A61;  /* 石板灰 */
 
   --lb-border-subtle:   #E2E0D6;  /* 奶油边 */
   --lb-border-strong:   #D4D2C6;  /* 暖边   */
 
-  --lb-accent:          #2E7A6E;  /* 墨青 ★ */
-  --lb-accent-light:    #3D9688;
+  --lb-accent:          #296F63;  /* 墨青 ★ */
+  --lb-accent-light:    #2C7064;
   --lb-accent-muted:    #D4EDEA;  /* 淡青背景 */
+
+  /* Monokai code blocks stay dark in both themes. Lift only low-contrast tokens. */
+  --lb-code-comment:    #B0AB95;
+  --lb-code-operator:   #FF85AE;
+  --lb-code-number:     #BBA2FF;
+  --lb-code-line-number:#B0B0B0;
+  --lb-code-error:      #F19AC0;
 
   --lb-shadow-ring:         0 0 0 1px var(--lb-border-strong);
   --lb-shadow-ring-accent:  0 0 0 1px var(--lb-accent);
@@ -112,7 +119,7 @@ h1, h2, h3, h4, h5, h6,
 
   --lb-text-primary:    #EDECEA;
   --lb-text-secondary:  #9DA89F;
-  --lb-text-tertiary:   #6B756D;
+  --lb-text-tertiary:   #8A978E;
 
   --lb-border-subtle:   #232826;
   --lb-border-strong:   #2A302C;
@@ -331,6 +338,24 @@ h1, h2, h3, h4, h5, h6,
   padding-right: 88px;
 }
 
+/* 触屏没有 hover：复制按钮常驻，单独留出首行按钮区域，
+   不遮挡代码，并释放桌面 hover 所需的右侧留白。 */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .lb-article-main .content .lb-code-copy-btn {
+    top: 5px;
+    right: 8px;
+    min-height: 32px;
+    min-width: 52px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lb-article-main .content .lb-code-block pre {
+    padding-top: 42px;
+    padding-right: 1.15em;
+  }
+}
+
 .lb-feature-card__bullets li {
   position: relative;
   font-size: 13px;
@@ -435,6 +460,21 @@ h1, h2, h3, h4, h5, h6,
 .content li {
   font-size: 1.125rem;
   line-height: 1.9;
+}
+
+/* 只调整手机文章正文，不改变全站 rem 基准、桌面排版及课程目录。 */
+@media (max-width: 767px) {
+  .lb-article-main .content p,
+  .lb-article-main .content li {
+    font-size: 1.25rem;
+    line-height: 1.85;
+  }
+
+  .lb-article-main .content pre,
+  .lb-article-main .content table {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
 }
 
 /* -------------------------------------------------------------
@@ -845,6 +885,8 @@ h1, h2, h3, h4, h5, h6,
 .lb-license a {
   color: var(--lb-accent);
   white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 
 .lb-license a:hover {
@@ -1811,3 +1853,142 @@ h1, h2, h3, h4, h5, h6,
 .dark .content .lb-mermaid .lb-mermaid-dark { display: block; }
 
 @media (max-width: 767px) { .content .lb-mermaid img { min-width: 860px; } }
+
+
+/* Hugo/Chroma's Monokai style emits inline token colors. Keep its familiar
+   palette, but lift comment, operator, number, line-number and error colors
+   to AA contrast on the ordinary and highlighted code backgrounds. */
+.content pre span[style*="color:#75715e" i],
+.content pre span[style*="color: #75715e" i] {
+  color: var(--lb-code-comment) !important;
+}
+.content pre span[style*="color:#f92672" i],
+.content pre span[style*="color: #f92672" i] {
+  color: var(--lb-code-operator) !important;
+}
+.content pre span[style*="color:#ae81ff" i],
+.content pre span[style*="color: #ae81ff" i] {
+  color: var(--lb-code-number) !important;
+}
+.content pre span[style*="color:#7f7f7f" i],
+.content pre span[style*="color: #7f7f7f" i] {
+  color: var(--lb-code-line-number) !important;
+}
+.content pre span[style*="color:#960050" i],
+.content pre span[style*="color: #960050" i] {
+  color: var(--lb-code-error) !important;
+}
+
+/* Tag counts remain readable on both resting and hovered chips. */
+.lb-tag-count { color: var(--lb-text-tertiary); }
+a:hover .lb-tag-count { color: inherit; }
+
+/* Header controls: keep the existing icon sizes but enlarge the actual targets. */
+.lb-header-controls .lb-header-search {
+  position: relative;
+  min-width: 44px;
+  min-height: 36px;
+  border-right: 0;
+  justify-content: center;
+}
+.lb-header-controls .lb-header-search::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 20px;
+  transform: translateY(-50%);
+  background: var(--lb-border-strong);
+  pointer-events: none;
+}
+.lb-header-controls .theme-switcher {
+  position: relative;
+  flex: none;
+  min-width: 40px;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+.lb-header-controls .theme-switcher input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.lb-header-controls .theme-switcher:has(input:focus-visible),
+.lb-header-controls .lb-header-search:focus-visible,
+.lb-nav-menu-button:focus-visible {
+  outline: 2px solid var(--lb-accent);
+  outline-offset: 2px;
+  border-radius: var(--lb-radius-md);
+}
+.lb-nav-menu-button { display: none; }
+.lb-nav-menu-button [data-menu-close-icon] { display: none; }
+.lb-nav-menu-button[aria-expanded="true"] [data-menu-open-icon] { display: none; }
+.lb-nav-menu-button[aria-expanded="true"] [data-menu-close-icon] { display: block; }
+
+@media (max-width: 1023px) {
+  /* Maintain the header's visual height while giving the controls 44px targets. */
+  .header { padding-block: calc(1.5rem - 4px); }
+  .lb-header-controls { gap: 4px; }
+  .lb-header-controls .lb-header-search,
+  .lb-header-controls .theme-switcher,
+  .lb-header-controls .lb-nav-menu-button {
+    margin-right: 0;
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .lb-nav-menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    cursor: pointer;
+  }
+  .lb-nav-menu-button svg { width: 20px; height: 20px; }
+  /* Overlay the content instead of moving it when the menu opens.
+     The navbar is already positioned relative; the offset matches header padding. */
+  #nav-menu.is-open {
+    display: block;
+    position: absolute;
+    top: calc(100% + 1.5rem - 4px);
+    inset-inline: 0;
+    z-index: 2;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: 0.5rem 1rem;
+    background: var(--lb-bg);
+    border: 1px solid var(--lb-border-subtle);
+    border-radius: 0 0 var(--lb-radius-lg) var(--lb-radius-lg);
+    box-shadow: var(--lb-shadow-hover);
+  }
+
+  /* A closed sliding drawer must not accept keyboard focus. */
+  .lb-article-toc-panel {
+    visibility: hidden;
+    transition: transform 0.32s ease-in-out, visibility 0s linear 0.32s;
+  }
+  .lb-article-toc-panel.is-open {
+    visibility: visible;
+    transition: transform 0.32s ease-in-out, visibility 0s;
+  }
+  .lb-article-toc__header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--lb-surface);
+  }
+  .lb-toc-close { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-article-toc-panel, .lb-toc-backdrop { transition: none; }
+}

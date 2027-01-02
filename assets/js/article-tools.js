@@ -90,23 +90,88 @@
     });
   }
 
-  const setTocOpen = (open) => {
+  // Mobile TOC is a modal drawer; the desktop TOC is a normal sticky aside.
+  const mobileToc = window.matchMedia("(max-width: 1023px)");
+  const tocClose = toc?.querySelector(".lb-toc-close");
+  let tocOpen = false;
+  const tocFocusables = () => [...(toc?.querySelectorAll(
+    'a[href], button:not([disabled]), [tabindex]'
+  ) || [])].filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
+  const syncTocAccessibility = () => {
     if (!toc || !openButton) return;
-    document.body.classList.toggle("lb-toc-is-open", open);
-    toc.classList.toggle("is-open", open);
-    openButton.setAttribute("aria-expanded", String(open));
+    const hidden = mobileToc.matches && !tocOpen;
+    toc.inert = hidden;
+    if (hidden) toc.setAttribute("aria-hidden", "true");
+    else toc.removeAttribute("aria-hidden");
+    if (mobileToc.matches && tocOpen) {
+      toc.setAttribute("role", "dialog");
+      toc.setAttribute("aria-modal", "true");
+    } else {
+      toc.removeAttribute("role");
+      toc.removeAttribute("aria-modal");
+    }
+  };
+  const setTocOpen = (open, { focusTarget = null, restoreFocus = true } = {}) => {
+    if (!toc || !openButton) return;
+    const wasOpen = tocOpen;
+    tocOpen = !!open && mobileToc.matches;
+    document.body.classList.toggle("lb-toc-is-open", tocOpen);
+    toc.classList.toggle("is-open", tocOpen);
+    openButton.setAttribute("aria-expanded", String(tocOpen));
+    if (!tocOpen && wasOpen) {
+      // Move focus out BEFORE the drawer becomes inert/hidden.
+      const target = focusTarget || (restoreFocus && mobileToc.matches ? openButton : null);
+      target?.focus({ preventScroll: true });
+    }
+    syncTocAccessibility();
+    if (tocOpen && !wasOpen) tocClose?.focus({ preventScroll: true });
   };
 
   openButton?.addEventListener("click", () => setTocOpen(true));
   closeButtons.forEach((button) =>
     button.addEventListener("click", () => setTocOpen(false)),
   );
-  toc?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setTocOpen(false));
+  toc?.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!tocOpen) return;
+      // Keep the native fragment navigation and reading-position bookkeeping.
+      // Focus the chosen heading instead of returning a reader to the drawer.
+      let heading = null;
+      try { heading = document.getElementById(decodeURIComponent(link.hash.slice(1))); } catch {}
+      if (heading) heading.setAttribute("tabindex", "-1");
+      setTocOpen(false, { focusTarget: heading });
+    });
   });
 
+  mobileToc.addEventListener("change", () => {
+    if (!toc || !openButton) return;
+    if (mobileToc.matches && toc.contains(document.activeElement)) {
+      openButton.focus({ preventScroll: true });
+    } else if (!mobileToc.matches && document.activeElement === tocClose) {
+      toc.querySelector("a.is-active, a[href]")?.focus({ preventScroll: true });
+    }
+    setTocOpen(false, { restoreFocus: false });
+  });
+  syncTocAccessibility();
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setTocOpen(false);
+    if (!tocOpen) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setTocOpen(false);
+    } else if (event.key === "Tab") {
+      const focusables = tocFocusables();
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (!first) return;
+      if (event.shiftKey && (document.activeElement === first || !toc.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !toc.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
+  document.addEventListener("focusin", (event) => {
+    if (tocOpen && !toc.contains(event.target)) tocClose?.focus({ preventScroll: true });
   });
 
   const tocLinks = toc ? [...toc.querySelectorAll('a[href^="#"]')] : [];

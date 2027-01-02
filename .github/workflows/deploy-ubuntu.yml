@@ -52,7 +52,9 @@ jobs:
         run: npm run build
 
       - name: Verify third-party resources
-        run: npm run check:third-party
+        run: |
+          npm run check:third-party
+          npm run check:contrast
 
       - name: Sync static site to Ubuntu
         shell: bash
