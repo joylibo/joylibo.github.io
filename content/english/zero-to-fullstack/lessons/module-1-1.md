@@ -8,6 +8,8 @@ image: "/images/module-1-1.webp"
 categories: ["开发者起点"]
 tags: ["AI时代", "产品思维", "学习方法"]
 weight: 1
+aliases:
+  - /blog/why-learn-fullstack-in-ai-era/
 draft: false
 ---
 

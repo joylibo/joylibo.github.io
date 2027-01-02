@@ -47,10 +47,27 @@ for (let page = 1; page <= 4; page++) {
   assert.match(legacy, /http-equiv=["']?refresh["']?[^>]*content=["'][^"']*url=https?:\/\/[^/]+\/zero-to-fullstack\//i,
     `Old pagination route ${page} does not redirect to the roadmap`);
 }
+// Retain the original, previously published blog URL for the same topic.
+const originalBlogPath = "/blog/why-learn-fullstack-in-ai-era/";
+const replacementPath = "/zero-to-fullstack/lessons/module-1-1/";
+const originalBlog = read("blog/why-learn-fullstack-in-ai-era/index.html");
+const legacyCanonical = [...originalBlog.matchAll(/<link\b[^>]*>/gi)]
+  .map(([tag]) => ({ rel: attr(tag, "rel"), href: attr(tag, "href") }))
+  .find(({ rel }) => rel === "canonical");
+assert.ok(legacyCanonical && canonicalPath(legacyCanonical.href) === replacementPath, "Old blog canonical must point to lesson 1.1");
+const legacyRefresh = [...originalBlog.matchAll(/<meta\b[^>]*>/gi)]
+  .map(([tag]) => ({ httpEquiv: attr(tag, "http-equiv"), content: attr(tag, "content") }))
+  .find(({ httpEquiv }) => httpEquiv === "refresh");
+assert.ok(legacyRefresh && /^0;\s*url=/i.test(legacyRefresh.content) &&
+  canonicalPath(legacyRefresh.content.replace(/^0;\s*url=/i, "")) === replacementPath, "Old blog redirect must point to lesson 1.1");
+assert.ok(actual.includes(replacementPath), "Legacy replacement lesson must remain published");
+const sitemap = read("sitemap.xml");
+assert.ok(!sitemap.includes(originalBlogPath), "An alias must not appear as a separate sitemap URL");
+
 assert.doesNotMatch(roadmap, /aria-label=["']?分页/, "Roadmap unexpectedly contains pagination");
 
 const events = [...read("index.html").matchAll(/<(?:a|button)\b[^>]*>/gi)]
   .map(([tag]) => attr(tag, "data-lb-ga-event"))
   .filter(Boolean);
 assert.equal(new Set(events).size, events.length, "Duplicate course analytics event names");
-console.log(`Course roadmap verified: ${actual.length} lessons; llms.txt order matches; 4 old pagination redirects; ${events.length} unique course events.`);
+console.log(`Course roadmap verified: ${actual.length} lessons; llms.txt order matches; 4 old pagination redirects and 1 legacy blog redirect; ${events.length} unique course events.`);
