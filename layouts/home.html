@@ -35,61 +35,59 @@
   {{/* ── 课程卡片区块 ─────────────────────────────────────────────── */}}
   {{ partial "course-cards" . }}
 
-  {{/* ── Why 区块（Hugoplate 图文交替布局）────────────────────────── */}}
-  {{ with .Params.features_intro }}
-    <section class="section pt-12 pb-0 xl:pt-14">
+  {{/* ── 教学理念：三种理念属于同一个区块 ───────────────────────────── */}}
+  {{ with .Params.features }}
+    <section class="lb-home-philosophy" id="philosophy" aria-labelledby="philosophy-title">
       <div class="container">
-        <div class="row justify-center text-center">
-          <div class="lg:col-7 md:col-9">
+        {{ with $.Params.features_intro }}
+          <header class="lb-home-philosophy__heading">
             {{ with .section_title }}<p class="lb-courses-eyebrow">{{ . }}</p>{{ end }}
-            {{ with .section_subtitle }}<h2 class="lb-home-features-intro-title">{{ . | markdownify }}</h2>{{ end }}
-          </div>
+            <h2 id="philosophy-title" class="lb-home-features-intro-title">{{ .section_subtitle | markdownify }}</h2>
+          </header>
+        {{ end }}
+        <div class="lb-home-philosophy__grid">
+          {{ range . }}
+            <article class="lb-home-philosophy__principle">
+              {{ with .image }}
+                <div class="lb-home-philosophy__image">
+                  {{ partial "image" (dict "Src" . "Alt" "" "Class" "mx-auto" "DisplayXL" "320x" "DisplayLG" "280x" "DisplayMD" "240x" "DisplaySM" "220x") }}
+                </div>
+              {{ end }}
+              <div class="lb-home-philosophy__text">
+                <h3>{{ .title | markdownify }}</h3>
+                <p>{{ .content | markdownify }}</p>
+              </div>
+            </article>
+          {{ end }}
         </div>
       </div>
     </section>
   {{ end }}
 
-  {{ if .Params.features }}
-    <section class="section pt-12 xl:pt-14">
-      <div class="container">
-        {{ range $i, $e := .Params.features }}
-          <div class="{{ if not (eq $i 0) }}mt-8{{ end }}">
-            <div class="lb-feature-bg rounded-xl px-4 py-16 xl:p-20">
-              <div class="row items-center justify-between">
-                {{ if .image }}
-                  <div class="mb:md-0 {{ if not (modBool $i 2) }}md:order-2{{ end }} md:col-5 mb-6">
-                    {{ partial "image" (dict "Src" .image "Alt" "feature image" "DisplayXL" "520x" "DisplayLG" "425x" "DisplayMD" "360x") }}
-                  </div>
-                {{ end }}
-                <div class="{{ if .image }}{{ if not (modBool $i 2) }}md:order-1 {{ end }}md:col-7 lg:col-6{{ else }}col-12{{ end }}">
-                  <h2 class="lb-home-feature-title mb-4">{{ .title | markdownify }}</h2>
-                  <p class="mb-8 text-lg">{{ .content | markdownify }}</p>
-                  <ul>
-                    {{ range .bulletpoints }}
-                      <li class="relative mb-4 pl-6">
-                        <i class="fa fa-check absolute left-0 top-1.5"></i>
-                        {{ . | markdownify }}
-                      </li>
-                    {{ end }}
-                  </ul>
-                  {{ with .button }}
-                    {{ if .enable }}
-                      <a class="btn btn-primary mt-6" href="{{ if strings.HasPrefix .link `http` }}{{ .link }}{{ else }}{{ .link | relURL }}{{ end }}">
-                        {{ .label }}
-                        <i class="fa fa-arrow-right pl-2"></i>
-                      </a>
-                    {{ end }}
-                  {{ end }}
-                </div>
+  {{/* ── Bilibili：个人网站的轻量收尾 ─────────────────────────────── */}}
+  {{ with site.GetPage "sections/call-to-action" }}
+    {{ if .Params.enable }}
+      <section class="lb-home-bilibili" id="bilibili" aria-labelledby="bilibili-title">
+        <div class="container">
+          <div class="lb-home-bilibili__layout">
+            {{ with .Params.image }}
+              <div class="lb-home-bilibili__image">
+                {{ partial "image" (dict "Src" . "Alt" "" "Class" "mx-auto" "DisplayXL" "240x" "DisplayLG" "220x" "DisplayMD" "200x" "DisplaySM" "160x") }}
               </div>
+            {{ end }}
+            <div class="lb-home-bilibili__text">
+              <h2 id="bilibili-title">{{ .Title | markdownify }}</h2>
+              <p>{{ .Params.description | markdownify }}</p>
+              {{ with .Params.button }}
+                {{ if .enable }}
+                  <a href="{{ .link | absURL }}" class="lb-home-bilibili__link">{{ .label }} <span aria-hidden="true">→</span></a>
+                {{ end }}
+              {{ end }}
             </div>
           </div>
-        {{ end }}
-      </div>
-    </section>
+        </div>
+      </section>
+    {{ end }}
   {{ end }}
-
-  {{/* ── Call to Action ───────────────────────────────────────────── */}}
-  {{ partial "call-to-action" . }}
 
 {{ end }}

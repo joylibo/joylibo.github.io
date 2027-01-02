@@ -1536,3 +1536,131 @@ h1, h2, h3, h4, h5, h6,
   .lb-roadmap-module { grid-template-columns: minmax(0, 172px) minmax(0, 1fr); gap: 1.7rem; }
   .lb-roadmap-module__header h2 { font-size: 1.2rem; }
 }
+
+/* 首页下半部分：三种教学理念为一个整体，频道入口以轻量署名收尾。 */
+.lb-home-philosophy {
+  padding: 64px 0 52px;
+}
+.lb-home-philosophy__heading {
+  text-align: center;
+  margin: 0 auto 34px;
+}
+.lb-home-philosophy__heading .lb-courses-eyebrow { margin-bottom: 10px; }
+.lb-home-philosophy__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.lb-home-philosophy__principle {
+  padding: 0 28px;
+}
+.lb-home-philosophy__principle:not(:first-child) {
+  border-left: 1px solid var(--lb-border-subtle);
+}
+.lb-home-philosophy__image {
+  height: 172px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.lb-home-philosophy__image picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+.lb-home-philosophy__image img {
+  width: auto;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.lb-home-philosophy__text h3 {
+  font-size: 1.35rem;
+  line-height: 1.38;
+  margin: 0 0 12px;
+}
+.lb-home-philosophy__text p {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--lb-text-secondary);
+  margin: 0;
+}
+.lb-home-bilibili {
+  padding: 8px 0 64px;
+}
+.lb-home-bilibili__layout {
+  max-width: 1064px;
+  margin: 0 auto;
+  border-top: 1px solid var(--lb-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 36px 24px 0;
+}
+.lb-home-bilibili__image {
+  flex: 0 0 145px;
+}
+.lb-home-bilibili__image img {
+  width: 100%;
+  height: auto;
+}
+.lb-home-bilibili__text h2 {
+  font-size: 1.5rem;
+  margin: 0 0 9px;
+}
+.lb-home-bilibili__text p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--lb-text-secondary);
+  margin: 0 0 12px;
+}
+.lb-home-bilibili__link {
+  font-size: 1rem;
+  color: var(--lb-accent);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: 6px 0;
+}
+.lb-home-bilibili__link:hover { color: var(--lb-text-primary); }
+.lb-home-bilibili__link:focus-visible { outline: 2px solid var(--lb-accent); outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .lb-home-philosophy { padding: 40px 0 24px; }
+  .lb-home-philosophy__heading { margin-bottom: 26px; }
+  .lb-home-philosophy__grid { grid-template-columns: minmax(0, 1fr); }
+  /* One shared mobile grid: illustrations and text start on the same lines. */
+  .lb-home-philosophy__principle,
+  .lb-home-bilibili__layout {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 15px;
+    padding-inline: 2px;
+  }
+  .lb-home-philosophy__principle {
+    align-items: start;
+    padding-block: 20px;
+  }
+  .lb-home-philosophy__principle:not(:first-child) { border-left: 0; border-top: 1px solid var(--lb-border-subtle); }
+  .lb-home-philosophy__image { height: 100px; margin: 4px 0 0; }
+  .lb-home-philosophy__text h3 { font-size: 1.16rem; margin-bottom: 8px; }
+  .lb-home-philosophy__text p { font-size: .94rem; line-height: 1.75; }
+  .lb-home-bilibili { padding-bottom: 40px; }
+  .lb-home-bilibili__layout { padding-block: 24px 0; align-items: center; }
+  .lb-home-bilibili__text { min-width: 0; }
+  .lb-home-bilibili__text h2 { font-size: 1.2rem; }
+  .lb-home-bilibili__text p { font-size: .93rem; margin-bottom: 8px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lb-home-philosophy__principle { padding-inline: 16px; }
+  .lb-home-philosophy__image { height: 130px; }
+  .lb-home-philosophy__text h3 { font-size: 1.18rem; }
+}

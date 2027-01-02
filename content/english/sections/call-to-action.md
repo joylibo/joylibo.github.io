@@ -1,7 +1,7 @@
 ---
 enable: true
 title: "在 Bilibili 找到我"
-description: "课程视频首发 Bilibili，每节课都有配套的文字版课件和示例代码。"
+description: "我的课程视频首发在 Bilibili，文字课件和示例代码则汇集在这里。"
 image: "/images/cta-bilibili.webp"
 button:
   enable: true
