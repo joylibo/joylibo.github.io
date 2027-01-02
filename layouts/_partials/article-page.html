@@ -10,18 +10,18 @@
         <ul class="lb-article-meta mb-8">
           {{ with .Params.author }}
             <li>
-              <i class="fa-regular fa-circle-user mr-2" aria-hidden="true"></i>
+              {{ partial "icons/ui.html" (dict "name" "circle-user" "class" "mr-2") }}
               {{ . }}
             </li>
           {{ end }}
           {{ with .Params.categories }}
             <li>
-              <i class="fa-regular fa-folder mr-2" aria-hidden="true"></i>
+              {{ partial "icons/ui.html" (dict "name" "folder" "class" "mr-2") }}
               {{ delimit . " · " }}
             </li>
           {{ end }}
           <li>
-            <i class="fa-regular fa-clock mr-2" aria-hidden="true"></i>
+            {{ partial "icons/ui.html" (dict "name" "clock" "class" "mr-2") }}
             <time datetime="{{ .PublishDate.Format `2006-01-02` }}">{{ .PublishDate.Format `2006 年 01 月 02 日` }}</time>
           </li>
         </ul>

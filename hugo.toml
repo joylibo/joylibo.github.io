@@ -55,6 +55,11 @@ target = 'assets'
 disableWatch = true
 source = 'hugo_stats.json'
 target = 'assets/notwatching/hugo_stats.json'
+# Existing static originals stay under /images; mount them additionally for
+# generating responsive derivatives without copying or moving source files.
+[[module.mounts]]
+source = 'static/images'
+target = 'assets/responsive-source'
 
 
 ############################# Outputs ############################
@@ -125,17 +130,6 @@ lazy = true
 link = "plugins/glightbox/glightbox.css" 
 # https://github.com/gethugothemes/hugo-modules/tree/master/gallery-slider
 lazy = true
-[[params.plugins.css]]
-link = "plugins/font-awesome/v6/brands.css" 
-# https://github.com/gethugothemes/hugo-modules/tree/master/icons/font-awesome
-lazy = true
-[[params.plugins.css]]
-link = "plugins/font-awesome/v6/solid.css"
-lazy = true
-[[params.plugins.css]]
-link = "plugins/font-awesome/v6/icons.css"
-lazy = true
-
 # JS Plugins
 [[params.plugins.js]]
 link = "js/search.js" # https://github.com/gethugothemes/hugo-modules/tree/master/search

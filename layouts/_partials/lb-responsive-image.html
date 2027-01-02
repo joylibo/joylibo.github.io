@@ -1,0 +1,51 @@
+{{- /* Static originals stay at /images/...; assets can also be optimized.
+       The original is always a candidate and remains available to image zoom.
+       Skip variants for the downloadable Bilibili Toy bundle to avoid bloat. */ -}}
+{{- $src := .Src -}}
+{{- $resource := false -}}
+{{- $original := $src -}}
+{{- if and (strings.HasPrefix $src "/images/") (not (findRE "[?#]" $src)) -}}
+  {{- $name := strings.TrimPrefix "/images/" $src -}}
+  {{- $ext := lower (path.Ext $name) -}}
+  {{- if in (slice ".webp" ".png" ".jpg" ".jpeg") $ext -}}
+    {{- with resources.Get (printf "responsive-source/%s" $name) -}}
+      {{- $resource = . -}}
+      {{- $original = $src | relURL -}}
+    {{- else -}}
+      {{- with resources.Get (printf "images/%s" $name) -}}
+        {{- $resource = . -}}
+        {{- $original = .RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $original = $src | relURL -}}
+  {{- end -}}
+{{- end -}}
+{{- $display := $original -}}
+{{- $candidates := slice -}}
+{{- $lastWidth := 0 -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- if $resource -}}
+  {{- $width = $resource.Width -}}
+  {{- $height = $resource.Height -}}
+  {{- if ne hugo.Environment "toy" -}}
+    {{- $originalBytes := len $resource.Content -}}
+    {{- range .Widths -}}
+      {{- if lt . $width -}}
+        {{- $candidate := $resource.Resize (printf "%dx webp q%d" . ($.Quality | default 90)) -}}
+        {{- if lt (len $candidate.Content) $originalBytes -}}
+          {{- $url := $candidate.RelPermalink -}}
+          {{- $display = $url -}}
+          {{- $lastWidth = $candidate.Width -}}
+          {{- $candidates = $candidates | append (printf "%s %dw" $url $candidate.Width) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and $candidates (or (not .Limit) (ne $lastWidth (index .Widths (sub (len .Widths) 1)))) -}}
+      {{- $candidates = $candidates | append (printf "%s %dw" $original $width) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $display }}"{{ with $candidates }} srcset="{{ delimit . ", " }}" sizes="{{ $.Sizes }}"{{ end }} alt="{{ .Alt }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with .Class }} class="{{ . }}"{{ end }}{{ if $resource }} width="{{ $width }}" height="{{ $height }}"{{ end }} loading="{{ .Loading | default "lazy" }}" decoding="async"{{ with .FetchPriority }} fetchpriority="{{ . }}"{{ end }}{{ if and .Zoom $resource }} data-original-src="{{ $original }}"{{ end }}>
+{{- /* Trim surrounding whitespace so inline Markdown images remain inline. */ -}}

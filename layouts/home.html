@@ -22,7 +22,7 @@
             {{ end }}
           </div>
           <div class="col-12">
-            {{ partial "image" (dict "Src" .image "Alt" "Banner image" "Loading" "eager" "Class" "mx-auto lg:!max-w-[800px]" "DisplayXL" "800x") }}
+            {{ partial "lb-responsive-image.html" (dict "Src" .image "Alt" "李勃老师网站插画" "Loading" "eager" "FetchPriority" "high" "Class" "mx-auto lg:!max-w-[800px] img" "Widths" (slice 400 800 1200) "Limit" true "Sizes" "(min-width: 1024px) 800px, calc(100vw - 24px)" "Quality" 88) }}
           </div>
         </div>
       </div>
@@ -50,7 +50,7 @@
             <article class="lb-home-philosophy__principle">
               {{ with .image }}
                 <div class="lb-home-philosophy__image">
-                  {{ partial "image" (dict "Src" . "Alt" "" "Class" "mx-auto" "DisplayXL" "320x" "DisplayLG" "280x" "DisplayMD" "240x" "DisplaySM" "220x") }}
+                  {{ partial "lb-responsive-image.html" (dict "Src" . "Alt" "" "Class" "mx-auto img" "Loading" "lazy" "Widths" (slice 320 640 960) "Limit" true "Sizes" "(max-width: 767px) 100px, (max-width: 1023px) 195px, 258px" "Quality" 88) }}
                 </div>
               {{ end }}
               <div class="lb-home-philosophy__text">
@@ -72,7 +72,7 @@
           <div class="lb-home-bilibili__layout">
             {{ with .Params.image }}
               <div class="lb-home-bilibili__image">
-                {{ partial "image" (dict "Src" . "Alt" "" "Class" "mx-auto" "DisplayXL" "240x" "DisplayLG" "220x" "DisplayMD" "200x" "DisplaySM" "160x") }}
+                {{ partial "lb-responsive-image.html" (dict "Src" . "Alt" "" "Class" "mx-auto img" "Loading" "lazy" "Widths" (slice 320 640 960) "Limit" true "Sizes" "(max-width: 767px) 100px, 320px" "Quality" 88) }}
               </div>
             {{ end }}
             <div class="lb-home-bilibili__text">

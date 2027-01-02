@@ -1,6 +1,6 @@
 [hugoVersion]
 extended = true
-min = "0.151.0"
+min = "0.160.0"
 max = "0.160.0"
 
 [[imports]]
@@ -14,9 +14,6 @@ path = "github.com/gethugothemes/hugo-modules/images"
 
 [[imports]]
 path = "github.com/gethugothemes/hugo-modules/videos"
-
-[[imports]]
-path = "github.com/gethugothemes/hugo-modules/icons/font-awesome"
 
 # [[imports]]
 # path = "github.com/gethugothemes/hugo-modules/icons/themify-icons"
@@ -71,9 +68,6 @@ path = "github.com/gethugothemes/hugo-modules/shortcodes/button"
 
 [[imports]]
 path = "github.com/gethugothemes/hugo-modules/shortcodes/notice"
-
-[[imports]]
-path = "github.com/gethugothemes/hugo-modules/shortcodes/mermaid"
 
 [[imports]]
 path = "github.com/gethugothemes/hugo-modules/seo-tools/basic-seo"

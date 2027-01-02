@@ -40,7 +40,7 @@ for (const absoluteFile of files) {
   const htmlFile = path.relative(dist, absoluteFile).split(path.sep).join("/");
   let html = await fs.readFile(absoluteFile, "utf8");
   html = html.replace(
-    /(^|[\s<])(href|src|poster|action|data-bundle-path)=(?:(['"])(\/[^'"]*)\3|(\/[^\s>]*))/g,
+    /(^|[\s<])(href|src|poster|action|data-bundle-path|data-original-src)=(?:(['"])(\/[^'"]*)\3|(\/[^\s>]*))/g,
     (_, prefix, name, quote, quotedURL, bareURL) => {
       const url = quotedURL || bareURL;
       const rewritten = relativeTarget(

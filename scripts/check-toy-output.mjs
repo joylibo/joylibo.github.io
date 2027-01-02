@@ -42,7 +42,7 @@ for (const file of allFiles.filter((item) => item.endsWith(".html"))) {
     ) || [];
   for (const tag of tags) {
     const rootAbsolutePatterns = [
-      /(?:^|\s)(?:href|src|poster|action|data-bundle-path)=(?:(['"])\/|(\/))(?!\/)/,
+      /(?:^|\s)(?:href|src|poster|action|data-bundle-path|data-original-src)=(?:(['"])\/|(\/))(?!\/)/,
       /(?:^|\s)srcset=(?:(['"])[^'"]*\/|(\/))(?!\/)/,
       /url\((['"]?)\/(?!\/)/,
       /this\.src=(['"])\/(?!\/)/,
@@ -56,7 +56,7 @@ for (const file of allFiles.filter((item) => item.endsWith(".html"))) {
 
     const tagName = tag.match(/^<([a-z]+)/i)?.[1]?.toLowerCase();
     const attributePattern =
-      /(?:^|\s)(href|src|poster)=(?:(['"])([^'"]+)\2|([^\s>]+))/g;
+      /(?:^|\s)(href|src|poster|data-original-src)=(?:(['"])([^'"]+)\2|([^\s>]+))/g;
     for (const match of tag.matchAll(attributePattern)) {
       const attribute = match[1];
       const rawURL = match[3] || match[4];

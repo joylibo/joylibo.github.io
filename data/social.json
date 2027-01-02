@@ -2,6 +2,7 @@
   "main": [
     {
       "name": "github",
+      "label": "GitHub",
       "icon": "fab fa-github",
       "link": "https://github.com/joylibo"
     }

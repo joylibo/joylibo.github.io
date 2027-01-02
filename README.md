@@ -59,6 +59,24 @@ Hugo 构建时生成 `searchindex.json`。索引正文按实际 HTML 标题划�
 - `share_title` 只调整横版封面中的标题。长标题可以用双引号和 `\n` 指定换行，例如 `share_title: "把存储从 SQLite\n切换到 PostgreSQL"`。
 - `meta_image` 指定自备的分享图路径，同时替代方图和横版封面。`meta_image_alt` 可补充图片说明。
 
+## 图片加载与原图
+
+课件继续在 Markdown 中引用原路径 `/images/...`，不需要手工制作多套图片。正式网站构建时，Hugo 会为本地静态图生成适合不同屏幕的较小 WebP 版本，保留原图用于点击放大；后续图片由浏览器按需加载。首页插画也使用响应式尺寸。Toy 构建不额外打包这些衍生版本，以控制资源包体积。
+
+构建后可执行 `npm run check:images` 检查首页和示例课件的图片路径、加载属性及原图入口。
+
+## 字体分包维护
+
+霞鹜文楷采用高频包和按需下载的长尾包。新内容中的少数新字可能触发较大的长尾文件。更新文章或课件后，可定期在本地增量刷新字体：
+
+```bash
+npm ci
+python3 -m pip install fonttools brotli
+python3 scripts/fontSplit.py --refresh
+```
+
+提交新增的 `static/fonts/wenkai/*-extra.*.woff2` 和更新后的 `assets/css/fonts-generated.css`。原有核心包及长尾包的内容哈希不会变化，浏览器只在需要新字时下载小补充包。旧补充包仍保留以兼容缓存中的 CSS。只有需要重新规划完整分包时，才运行无参数的 `python3 scripts/fontSplit.py`。
+
 ## 本地开发
 
 **前置要求：** 已安装 [Hugo](https://gohugo.io/installation/)（extended 版本）和 Node.js
@@ -203,3 +221,10 @@ TOY_MAX_MB=50 npm run build:toy
 
 - Bilibili：[李勃老师](https://space.bilibili.com/427191943)
 - GitHub：[joylibo](https://github.com/joylibo)
+
+### 第三方资源与 Mermaid 图
+
+- Google Analytics 仍使用原统计 ID；课程链接通过 beacon 排队发送事件，不等待统计回调再跳转。统计被拦截时不影响课程导航。
+- 常用小图标改用本地内联 SVG（GitHub 使用 Octicons 的 MIT 版本，Bilibili 使用 Font Awesome Free 6.7.1 的 CC BY 4.0 图标）。
+- Mermaid 代码围栏仍是课件源码。`npm run diagrams:prepare` 按 Markdown 内容哈希查找已生成的亮/暗 SVG；新增或修改 Mermaid 时才安装独立的固定版本渲染器并重新生成，不把 Mermaid JS 发给读者。`npm run diagrams:generate` 强制重建，默认 Linux x64 使用打包的 Chrome；macOS 可直接使用已安装的 Google Chrome，其他环境可设置 `MERMAID_CHROME`。提交源码时同时提交 `assets/mermaid/` 中的 SVG；图中文字使用嵌入的霞鹜文楷子集（见 `static/fonts/wenkai/OFL.txt`）。
+- 保留旧 `/service-worker.js` 路径作为迁移 Worker，只删除本网站旧 Workbox runtime cache 并注销自身；不再注册新 Worker。保留网页 manifest。服务器应为迁移 Worker 配置可重新验证的 HTTP 缓存策略。

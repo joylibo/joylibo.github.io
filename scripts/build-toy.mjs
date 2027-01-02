@@ -9,6 +9,7 @@ const run = (command, args) => {
   if (result.status !== 0) process.exit(result.status || 1);
 };
 
+run(process.execPath, ["scripts/prepare-mermaid.mjs"]);
 run(process.execPath, ["scripts/themeGenerator.js"]);
 run("hugo", [
   "--gc",
@@ -24,3 +25,4 @@ run("hugo", [
 run(process.execPath, ["scripts/prune-toy-assets.mjs"]);
 run(process.execPath, ["scripts/rewrite-toy-paths.mjs"]);
 run(process.execPath, ["scripts/check-toy-output.mjs"]);
+run(process.execPath, ["scripts/check-third-party.mjs", "dist"]);

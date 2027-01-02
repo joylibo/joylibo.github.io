@@ -52,6 +52,9 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Prepare Mermaid diagrams
+        run: npm run diagrams:prepare
+
       - name: Generate theme CSS
         run: node scripts/themeGenerator.js
 
@@ -59,6 +62,9 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
         run: hugo --gc --minify
+
+      - name: Verify third-party resources
+        run: npm run check:third-party
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4

@@ -1,0 +1,22 @@
+{{- $source := strings.TrimSpace .Inner -}}
+{{- $hash := sha256 $source -}}
+{{- $light := resources.Get (printf "mermaid/%s-light.svg" $hash) -}}
+{{- $dark := resources.Get (printf "mermaid/%s-dark.svg" $hash) -}}
+{{- if and $light $dark -}}
+  {{- $light = $light | fingerprint -}}
+  {{- $dark = $dark | fingerprint -}}
+  {{- $match := findRESubmatch `viewBox="0 0 ([0-9.]+) ([0-9.]+)"` $light.Content 1 -}}
+  {{- if not $match -}}
+    {{- errorf "Invalid Mermaid SVG for %s: run npm run diagrams:generate" .Page.Path -}}
+  {{- else -}}
+    {{- $w := int (math.Ceil (float (index (index $match 0) 1))) -}}
+    {{- $h := int (math.Ceil (float (index (index $match 0) 2))) -}}
+    <figure class="lb-mermaid" data-lb-mermaid="{{ $hash }}">
+      <img class="lb-mermaid-light" src="{{ $light.RelPermalink }}" alt="架构流程图（可点击放大）" loading="lazy" decoding="async" width="{{ $w }}" height="{{ $h }}" />
+      <img class="lb-mermaid-dark" src="{{ $dark.RelPermalink }}" alt="架构流程图（可点击放大）" loading="lazy" decoding="async" width="{{ $w }}" height="{{ $h }}" />
+      <figcaption class="sr-only">{{ $source | plainify }}</figcaption>
+    </figure>
+  {{- end -}}
+{{- else -}}
+  {{- errorf "Missing Mermaid SVG for %s: run npm run diagrams:generate" .Page.Path -}}
+{{- end -}}

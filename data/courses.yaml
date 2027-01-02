@@ -6,7 +6,7 @@ series:
     section: zero-to-fullstack
     status: 录制中
     status_active: true
-    description: 从完全零基础出发，用 8 个模块，带你把第一个全栈项目从本地跑到公网上线。
+    description: 从网页、前端工程、后端、数据库到部署，面向零基础学习者。
     tech: [React, Next.js, Python, FastAPI, Linux]
     ga_event: home_course_click_zero_to_fullstack
     button:
@@ -49,19 +49,19 @@ series:
     title: 玩转 Agent
     status: 筹备中
     status_active: false
-    description: 学会驾驭 DeepSeek Harness、Pi Agent 等 AI 工具完成真实任务，理解 Agent 背后的工作机制与局限。
+    description: 使用 DeepSeek Harness、Pi Agent 等工具完成任务，理解 Agent 的工作机制与局限。
     tech: [DeepSeek Harness, Pi Agent, AI 工作流, Prompt 工程]
     ga_event: home_course_click_play_agent
     button:
-      label: 加入等待
+      label: 感兴趣
       link: /ai-agent/
   deep-learning:
     title: 深度学习
     status: 筹备中
     status_active: false
-    description: 从神经网络的数学直觉出发，理解 LLM 的工作原理，用 PyTorch 亲手验证每一个核心概念。
+    description: 从神经网络到 LLM，使用 PyTorch 验证核心概念、理解背后的原理。
     tech: [神经网络原理, PyTorch, LLM 原理, Transformer]
     ga_event: home_course_click_deep_learning
     button:
-      label: 加入等待
+      label: 感兴趣
       link: /deep-learning/

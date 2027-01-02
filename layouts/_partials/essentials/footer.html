@@ -1,57 +1,45 @@
-<footer class="bg-light dark:bg-darkmode-light">
+<footer class="lb-site-footer bg-light dark:bg-darkmode-light">
   <div class="container">
-    <div class="row items-center py-10">
-      <div class="lg:col-3 mb-8 text-center lg:mb-0 lg:text-left">
-        <!-- footer logo：纯图标版 -->
-        <a class="navbar-brand inline-block" href="{{ site.Home.RelPermalink }}">
-          {{ partial "logo-icon" }}
+    <div class="lb-site-footer__inner">
+      <div class="lb-site-footer__main">
+        <a class="lb-site-footer__brand" href="{{ site.Home.RelPermalink }}" aria-label="李勃老师首页">
+          <span class="lb-site-footer__mark" aria-hidden="true">{{ partial "logo-icon" }}</span>
         </a>
-      </div>
-      <div class="lg:col-6 mb-8 text-center lg:mb-0">
-        <ul>
-          {{ range site.Menus.footer }}
-            <li class="m-3 inline-block">
-              <a
-                {{ if findRE `^http` .URL }}
-                  target="_blank" rel="noopener"
+        <div class="lb-site-footer__links">
+          {{ with site.Menus.footer }}
+            <nav class="lb-site-footer__nav" aria-label="页脚导航">
+              <ul>
+                {{ range . }}
+                  <li>
+                    <a
+                      {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}
+                      href="{{- if findRE `^#` .URL -}}{{- if not $.IsHome -}}{{- site.Home.RelPermalink -}}{{- end -}}{{- .URL -}}{{- else -}}{{- .URL | relLangURL -}}{{- end -}}">{{ .Name }}</a>
+                  </li>
                 {{ end }}
-                href="{{ if findRE `^#` .URL }}
-                  {{ if not $.IsHome }}
-                    {{ site.Home.RelPermalink }}
-                  {{ end }}{{ .URL }}
-                {{ else }}
-                  {{ .URL | relLangURL }}
-                {{ end }}"
-                >{{ .Name }}</a
-              >
-            </li>
+              </ul>
+            </nav>
           {{ end }}
-        </ul>
-      </div>
-      <div class="lg:col-3 mb-8 text-center lg:mb-0 lg:mt-0 lg:text-right">
-        <ul class="social-icons">
-          {{ range hugo.Data.social.main }}
-            <li>
-              <a
-                target="_blank"
-                aria-label="{{ .name }}"
-                rel="nofollow noopener"
-                href="{{ .link | safeURL }}">
-                <i class="{{ .icon }}"></i>
-              </a>
-            </li>
+          {{ with hugo.Data.social.main }}
+            <nav class="lb-site-footer__social" aria-label="社交媒体">
+              <ul>
+                {{ range . }}
+                  {{ $label := .label | default .name }}
+                  <li><a href="{{ .link | safeURL }}" target="_blank" rel="nofollow noopener" aria-label="{{ $label }}" title="{{ $label }}">
+                    {{ partial "icons/social.html" (dict "name" .name "label" $label) }}
+                  </a></li>
+                {{ end }}
+              </ul>
+            </nav>
           {{ end }}
-        </ul>
+        </div>
       </div>
-    </div>
-  </div>
-  <div class="border-border dark:border-darkmode-border border-t py-7">
-    <div class="text-text-light dark:text-darkmode-text-light container text-center">
-      <p>{{ site.Params.copyright | markdownify }}</p>
-      <p class="lb-license mt-2">{{ partial "license.md" . | markdownify }}</p>
-      <p class="mt-2">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2024206796号</a>
-      </p>
+      <div class="lb-site-footer__legal">
+        <p class="lb-site-footer__copyright">
+          <span>{{ site.Params.copyright | markdownify }}</span>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2024206796号</a>
+        </p>
+        <p class="lb-license">{{ partial "license.md" . | markdownify }}</p>
+      </div>
     </div>
   </div>
 </footer>

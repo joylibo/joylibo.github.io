@@ -73,7 +73,7 @@
     view.alt = img.alt;
     dialog.showModal();
     document.documentElement.classList.add("lb-zoom-open");
-    view.src = img.currentSrc || img.src;
+    view.src = img.dataset.originalSrc || img.currentSrc || img.src;
   };
 
   const init = () => {

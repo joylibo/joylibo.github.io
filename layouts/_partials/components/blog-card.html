@@ -1,21 +1,37 @@
-<article class="lb-content-card">
-  <div class="lb-content-card__meta">
-    <span>{{ if eq .Section "blog" }}文章{{ else }}课程{{ end }}</span>
-    {{ with .Date }}
-      <time datetime="{{ .Format `2006-01-02` }}">{{ .Format `2006.01.02` }}</time>
-    {{ end }}
-  </div>
-  <h2 class="lb-content-card__title">
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-  </h2>
-  {{ with .Description }}
-    <p class="lb-content-card__description">{{ . | plainify | truncate 120 }}</p>
-  {{ else }}
-    <p class="lb-content-card__description">
-      {{ .Summary | plainify | truncate 120 }}
-    </p>
+<div class="bg-body dark:bg-darkmode-body">
+  {{ $image:= .Params.image }}
+  {{ if $image }}
+    {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "Class" "mb-6 w-full rounded") }}
   {{ end }}
-  <a class="lb-content-card__more" href="{{ .RelPermalink }}">
-    阅读全文 <span aria-hidden="true">→</span>
+  <h4 class="mb-3">
+    <a href="{{ .RelPermalink }}">
+      {{ .Title }}
+    </a>
+  </h4>
+  {{ $categories:= .Params.categories }}
+  {{ if $categories }}
+    <ul class="mb-4">
+      <li class="mr-4 inline-block">
+        <a href="{{ `authors/` | relLangURL }}{{ .Params.Author | urlize }}/">
+          {{ partial "icons/ui.html" (dict "name" "circle-user" "class" "mr-2") }}{{ .Params.author }}
+        </a>
+      </li>
+      <li class="mr-4 inline-block">
+        {{ partial "icons/ui.html" (dict "name" "folder" "class" "mr-1") }}
+        {{ range $i,$p:= $categories }}
+          <a
+            href="{{ `categories/` | relLangURL }}{{ . | urlize | lower }}/"
+            class="ms-1"
+            >{{ . | humanize }}{{ if ne $i (sub (len $categories) 1) }}
+              {{ "," }}
+            {{ end }}
+          </a>
+        {{ end }}
+      </li>
+    </ul>
+  {{ end }}
+  <p class="mb-6">{{ .Summary | plainify }}</p>
+  <a class="btn btn-outline-primary btn-sm" href="{{ .RelPermalink }}">
+    {{ T "read_more" | default "Read More" }}
   </a>
-</article>
+</div>

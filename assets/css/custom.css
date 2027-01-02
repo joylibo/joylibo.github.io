@@ -1664,3 +1664,150 @@ h1, h2, h3, h4, h5, h6,
   .lb-home-philosophy__image { height: 130px; }
   .lb-home-philosophy__text h3 { font-size: 1.18rem; }
 }
+
+/* 首页课程系列：已发布是主入口，筹备是次要信息。 */
+.lb-series { padding: 36px 0; scroll-margin-top: 84px; }
+.lb-series__heading { text-align: center; margin-bottom: 24px; }
+.lb-series__layout { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: 20px; max-width: 1120px; margin: 0 auto; }
+.lb-series__available { display: grid; gap: 12px; }
+.lb-series__live, .lb-series__planned { border: 1px solid var(--lb-border-subtle); border-radius: var(--lb-radius-xl); padding: 22px 26px; }
+.lb-series__live { background: var(--lb-surface); display: flex; flex-direction: column; align-items: flex-start; }
+.lb-series__live-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.lb-series__live-head h3 { margin: 0; font-size: 1.55rem; line-height: 1.3; }
+.lb-series__live-head .lb-course-badge { margin: 0; }
+.lb-series__meta { font-size: .92rem; color: var(--lb-accent); margin-bottom: 10px; }
+.lb-series__description { color: var(--lb-text-secondary); font-size: 1rem; line-height: 1.65; margin-bottom: 14px; }
+.lb-series__tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.lb-series__tech .lb-tech-tag { color: var(--lb-text-secondary); }
+.lb-series__link { color: var(--lb-accent); text-decoration: underline; text-underline-offset: .24em; font-size: 1rem; margin-top: auto; padding: 5px 0; }
+.lb-series__link:hover { color: var(--lb-text-primary); }
+.lb-series__planned { padding-block: 16px; }
+.lb-series__planned-label { font-size: .9rem; line-height: 1.4; color: var(--lb-text-secondary); margin: 0 0 8px; }
+.lb-series__planned-course { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--lb-border-subtle); }
+.lb-series__planned-course h3 { font-size: 1.12rem; line-height: 1.3; margin: 0 0 5px; }
+.lb-series__planned-course p { font-size: .88rem; line-height: 1.6; color: var(--lb-text-secondary); margin: 0; }
+.lb-series__interest { cursor: pointer; border: 1px solid var(--lb-border-strong); border-radius: var(--lb-radius-md); padding: 8px 12px; white-space: nowrap; color: var(--lb-text-secondary); font-size: .88rem; min-height: 44px; }
+.lb-series__interest:hover { color: var(--lb-accent); border-color: var(--lb-accent); }
+.lb-series__interest:focus-visible, .lb-series__link:focus-visible { outline: 2px solid var(--lb-accent); outline-offset: 3px; }
+.lb-series__note { font-size: .8rem; color: var(--lb-text-secondary); margin: 6px 0 0; line-height: 1.5; }
+@media (max-width: 767px) {
+  .lb-series { padding: 30px 0; }
+  .lb-series__heading { margin-bottom: 16px; }
+  .lb-series__layout { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .lb-series__live, .lb-series__planned { padding-inline: 18px; }
+  .lb-series__live { padding-block: 20px; }
+}
+
+/* 桌面：让频道入口成为横贯整页的结尾，而不是居中的小组件。 */
+@media (min-width: 768px) {
+  .lb-home-bilibili {
+    padding: 48px 0;
+    background: var(--lb-surface);
+    background: color-mix(in srgb, var(--lb-accent-muted) 34%, var(--lb-bg));
+    border-block: 1px solid var(--lb-border-subtle);
+    scroll-margin-top: 84px;
+  }
+  .lb-home-bilibili__layout {
+    max-width: 1064px;
+    min-height: 205px;
+    border-top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, .55fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 86px);
+    padding: 0;
+  }
+  .lb-home-bilibili__text { grid-column: 1; grid-row: 1; }
+  .lb-home-bilibili__image { grid-column: 2; grid-row: 1; width: min(100%, 320px); justify-self: center; }
+  .lb-home-bilibili__text h2 { font-size: clamp(1.85rem, 3vw, 2.35rem); line-height: 1.3; margin-bottom: 14px; }
+  .lb-home-bilibili__text p { font-size: 1.1rem; line-height: 1.7; margin-bottom: 22px; }
+  .lb-home-bilibili__link { display: inline-flex; align-items: center; gap: .6em; background: var(--lb-accent); color: #fff; border-radius: var(--lb-radius-lg); padding: 11px 20px; line-height: 1.6; text-decoration: none; }
+  .lb-home-bilibili__link:hover { color: #fff; opacity: .88; }
+  .dark .lb-home-bilibili__link, .dark .lb-home-bilibili__link:hover { color: #151613; }
+  .lb-home-bilibili__link:focus-visible { outline-offset: 4px; }
+}
+
+/* 全站页脚：保持与顶部导航的左右对齐，社媒按配置自然扩展。 */
+.lb-site-footer { padding: 19px 0 22px; }
+.lb-site-footer__inner { margin: 0 auto; }
+.lb-site-footer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lb-border-subtle);
+}
+.lb-site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+}
+.lb-site-footer__mark { display: flex; align-items: center; }
+.lb-site-footer__links { display: contents; }
+.lb-site-footer__nav { grid-column: 2; grid-row: 1; justify-self: center; }
+.lb-site-footer__social { grid-column: 3; grid-row: 1; justify-self: end; min-width: 0; max-width: 100%; }
+.lb-site-footer__nav ul, .lb-site-footer__social ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lb-site-footer__nav ul { gap: 0 24px; justify-content: center; }
+.lb-site-footer__social ul { gap: 8px; justify-content: flex-end; }
+.lb-site-footer__nav a {
+  color: var(--lb-text-secondary);
+  font-size: .96rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.lb-site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  background: var(--lb-accent);
+  color: #fff;
+  font-size: .85rem;
+  line-height: 1;
+  text-decoration: none;
+}
+.lb-site-footer__social a svg { width: 20px; height: 20px; }
+.lb-site-footer__social a i { font-size: 18px; }
+.lb-site-footer__social a:hover { opacity: .85; color: #fff; }
+.dark .lb-site-footer__social a, .dark .lb-site-footer__social a:hover { color: #151613; }
+.lb-site-footer__nav a:hover, .lb-site-footer__legal a:hover { color: var(--lb-accent); text-decoration: underline; text-underline-offset: .2em; }
+.lb-site-footer a:focus-visible { outline: 2px solid var(--lb-accent); outline-offset: 3px; }
+.lb-site-footer__legal { max-width: 1064px; margin-inline: auto; padding-top: 13px; color: var(--lb-text-secondary); text-align: center; }
+.lb-site-footer__copyright { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-size: .83rem; margin: 0 0 4px; line-height: 1.6; }
+.lb-site-footer__copyright a { color: inherit; white-space: nowrap; }
+.lb-site-footer__legal .lb-license { font-size: .83rem; margin: 0; line-height: 1.7; }
+@media (max-width: 767px) {
+  .lb-site-footer { padding: 15px 0 18px; }
+  .lb-site-footer__main { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding-bottom: 9px; }
+  .lb-site-footer__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 17px; }
+  .lb-site-footer__nav ul { gap: 0 15px; }
+  .lb-site-footer__social ul { justify-content: center; }
+  .lb-site-footer__legal { padding-top: 11px; }
+  .lb-site-footer__copyright { gap: 2px 10px; }
+}
+
+/* Small interface icons are inline SVGs, not CDN font files. */
+.lb-ui-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex: none; }
+
+/* The light and dark diagrams are rendered before publication. On small
+   displays the figure scrolls independently rather than shrinking text. */
+.content .lb-mermaid { overflow-x: auto; max-width: 100%; margin: 1.5rem 0; }
+.content .lb-mermaid img { display: block; width: 100%; max-width: none; height: auto; margin: 0 auto; }
+.content .lb-mermaid .lb-mermaid-dark { display: none; }
+.dark .content .lb-mermaid .lb-mermaid-light { display: none; }
+.dark .content .lb-mermaid .lb-mermaid-dark { display: block; }
+
+@media (max-width: 767px) { .content .lb-mermaid img { min-width: 860px; } }

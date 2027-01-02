@@ -41,47 +41,6 @@
     }, FEEDBACK_RESET_MS);
   };
 
-  const handleNavigate = (link, event) => {
-    const eventName = link.dataset.lbGaEvent;
-    const isModifiedClick =
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0;
-
-    if (isModifiedClick) {
-      sendGaEvent(link);
-      return true;
-    }
-
-    if (typeof window.gtag !== "function") {
-      return false;
-    }
-
-    event.preventDefault();
-
-    let navigated = false;
-    const navigate = () => {
-      if (navigated) {
-        return;
-      }
-      navigated = true;
-      window.location.href = link.href;
-    };
-
-    window.gtag("event", eventName, {
-      event_category: link.dataset.lbGaCategory || "home_course_card",
-      event_label: link.dataset.lbGaLabel || link.textContent?.trim() || "",
-      link_url: link.href || "",
-      transport_type: "beacon",
-      event_callback: navigate,
-    });
-
-    window.setTimeout(navigate, 900);
-    return true;
-  };
-
   const bindCourseGaEvents = () => {
     document.querySelectorAll(SELECTOR).forEach((link) => {
       if (link.dataset.lbGaBound === "true") {
@@ -96,7 +55,8 @@
           showFeedback(link);
           return;
         }
-        handleNavigate(link, event);
+        // Queue analytics with beacon; let the browser follow the link immediately.
+        sendGaEvent(link);
       });
     });
   };

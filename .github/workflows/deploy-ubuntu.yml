@@ -51,6 +51,9 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: npm run build
 
+      - name: Verify third-party resources
+        run: npm run check:third-party
+
       - name: Sync static site to Ubuntu
         shell: bash
         env:

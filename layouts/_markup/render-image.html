@@ -1,0 +1,13 @@
+{{- /* The first image might be part of the initial viewport; later Markdown
+       illustrations wait until the browser approaches them. Keep originals for zoom. */ -}}
+{{- $loading := "lazy" -}}
+{{- if eq .Ordinal 0 -}}{{- $loading = "eager" -}}{{- end -}}
+{{- $src := .Destination -}}
+{{- if not (findRE "^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//|/)" $src) -}}
+  {{- with .PageInner.Resources.GetMatch $src -}}
+    {{- $src = .RelPermalink -}}
+  {{- else -}}
+    {{- with resources.Get $src -}}{{- $src = .RelPermalink -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "lb-responsive-image.html" (dict "Src" $src "Alt" .PlainText "Title" .Title "Class" .Attributes.class "Loading" $loading "Widths" (slice 480 960 1440) "Sizes" "(max-width: 767px) calc(100vw - 24px), (max-width: 1023px) min(768px, calc(100vw - 24px)), (max-width: 1250px) calc(100vw - 345px), 872px" "Quality" 90 "Zoom" true) -}}

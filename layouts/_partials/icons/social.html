@@ -1,0 +1,7 @@
+{{ if eq (lower .name) "github" -}}
+  {{ partial "icons/github-mark.html" . }}
+{{- else if eq (lower .name) "bilibili" -}}
+  {{ partial "icons/bilibili-mark.html" . }}
+{{- else -}}
+  <span>{{ .label | default .name }}</span>
+{{- end }}
