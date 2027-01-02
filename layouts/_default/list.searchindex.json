@@ -1,14 +1,46 @@
 {{- $sections := site.Params.search.include_sections | default site.Params.mainSections -}}
 {{- $pages := where site.RegularPages "Section" "in" $sections -}}
 {{- $items := slice -}}
+{{- $headingRE := `(?is)(<h[1-6]\b[^>]*>.*?</h[1-6]>)` -}}
+{{- $startHeadingRE := `(?is)^<h[1-6]\b[^>]*>.*?</h[1-6]>` -}}
+{{- $idRE := `(?i)\bid\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))` -}}
+{{- $separator := "\u001e" -}}
 {{- range $pages.ByDate.Reverse -}}
+  {{- /* Split the rendered article at its real heading tags, not Markdown
+       guesses. Keep one copy of the searchable text; an aligned heading
+       array maps each double-newline-delimited chunk to its anchor. */ -}}
+  {{- $html := replaceRE `(?is)<(?:script|style)\b[^>]*>.*?</(?:script|style)>` "" .Content -}}
+  {{- $chunks := split (replaceRE $headingRE (printf "%s${1}" $separator) $html) $separator -}}
+  {{- $body := slice -}}
+  {{- $headings := slice -}}
+  {{- range $chunks -}}
+    {{- $title := "" -}}
+    {{- $anchor := "" -}}
+    {{- with findRE $startHeadingRE . 1 -}}
+      {{- $heading := index . 0 -}}
+      {{- $title = trim ($heading | plainify | htmlUnescape) " \n\r\t" -}}
+      {{- with findRESubmatch $idRE $heading 1 -}}
+        {{- $parts := index . 0 -}}
+        {{- $anchor = (or (index $parts 1) (index $parts 2) (index $parts 3)) | htmlUnescape -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $spaced := replaceRE `(?i)(</(?:p|li|pre|div|table|tr|td|th|blockquote|h[1-6])>|<br\s*/?>)` "$1 " . -}}
+    {{- $text := trim (replaceRE `[\s\p{Zs}]+` " " ($spaced | plainify | htmlUnescape)) " " -}}
+    {{- if $text -}}
+      {{- $body = $body | append $text -}}
+      {{- $headings = $headings | append (dict "title" $title "anchor" $anchor) -}}
+    {{- end -}}
+  {{- end -}}
   {{- $item := dict
     "section" .Section
     "slug" .RelPermalink
     "title" .Title
-    "description" (.Description | plainify)
+    "description" (.Description | plainify | htmlUnescape)
     "date" (.Date.Format "2006.01.02")
-    "content" (.Plain | plainify)
+    "tags" (.Params.tags | default slice)
+    "categories" (.Params.categories | default slice)
+    "content" (delimit $body "\n\n")
+    "headings" $headings
   -}}
   {{- $items = $items | append $item -}}
 {{- end -}}

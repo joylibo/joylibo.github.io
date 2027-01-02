@@ -1,0 +1,26 @@
+{{/* Shared ordered course groups for the human roadmap and llms.txt. Unmapped lessons remain visible. */}}
+{{- $course := . -}}
+{{- $lessons := (where site.RegularPages "Section" $course.section).ByWeight -}}
+{{- $groups := slice -}}
+{{- $assigned := slice -}}
+{{- range $module := $course.modules -}}
+  {{- $pages := slice -}}
+  {{- $prefix := printf "module-%s-" (string $module.id) -}}
+  {{- range $lesson := $lessons -}}
+    {{- if and $lesson.File (hasPrefix $lesson.File.ContentBaseName $prefix) -}}
+      {{- $pages = $pages | append $lesson -}}
+      {{- $assigned = $assigned | append $lesson.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $groups = $groups | append (dict "id" $module.id "title" $module.title "category" $module.category "goal" $module.goal "pages" $pages) -}}
+{{- end -}}
+{{- $other := slice -}}
+{{- range $lesson := $lessons -}}
+  {{- if not (in $assigned $lesson.RelPermalink) -}}
+    {{- $other = $other | append $lesson -}}
+  {{- end -}}
+{{- end -}}
+{{- with $other -}}
+  {{- $groups = $groups | append (dict "id" "other" "title" "其他课件" "pages" .) -}}
+{{- end -}}
+{{- return $groups -}}

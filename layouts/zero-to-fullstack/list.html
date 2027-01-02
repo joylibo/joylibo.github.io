@@ -1,25 +1,56 @@
 {{ define "main" }}
-  {{ partial "page-header" . }}
+  {{ $course := index hugo.Data.courses.series .Section }}
+  {{ $groups := partial "course-groups.html" $course }}
+  {{ $lessons := (where site.RegularPages "Section" $course.section).ByWeight }}
 
-  <section class="section">
-    <div class="container">
-      <div class="row gx-5">
-        <!-- lesson cards -->
-        <div class="lg:col-8">
-          <div class="row">
-            {{ $paginator := partial "section-pager.html" . }}
-            {{ range $paginator.Pages }}
-              <div class="md:col-6 mb-8">
-                {{ partial "components/blog-card" . }}
-              </div>
+  <section class="lb-roadmap">
+    <div class="lb-roadmap-container">
+      <header class="lb-roadmap-intro">
+        <h1>{{ .Title }}</h1>
+        <p class="lb-roadmap-summary">课程目录<span class="lb-roadmap-summary__separator">·</span>{{ len $course.modules }} 个模块<span class="lb-roadmap-summary__separator">·</span><span data-course-count>{{ len $lessons }}</span> 节课件</p>
+        <p class="lb-roadmap-resume" data-course-resume hidden>
+          <span class="lb-roadmap-resume__label">上次阅读</span>
+          <a class="lb-roadmap-resume__link" data-course-resume-link></a>
+          <button type="button" class="lb-roadmap-resume__clear" data-course-resume-clear aria-label="清除本地阅读记录">清除</button>
+        </p>
+      </header>
+
+      <details class="lb-roadmap-mobile-nav">
+        <summary>跳转到模块</summary>
+        <nav aria-label="模块导航">
+          {{ range $groups }}
+            <a href="#module-{{ .id }}">
+              <span>{{ if eq .id "other" }}补充{{ else }}{{ printf "%02d" (int .id) }}{{ end }}</span>
+              {{ .title }}
+            </a>
+          {{ end }}
+        </nav>
+      </details>
+
+      <div class="lb-roadmap-modules" id="course-modules">
+        {{ range $groups }}
+          <section class="lb-roadmap-module" id="module-{{ .id }}" data-course-module="{{ .id }}" aria-labelledby="module-heading-{{ .id }}">
+            <header class="lb-roadmap-module__header">
+              <span class="lb-roadmap-module__number">{{ if eq .id "other" }}补充{{ else }}模块 {{ printf "%02d" (int .id) }}{{ end }}</span>
+              <h2 id="module-heading-{{ .id }}">{{ .title }}</h2>
+            </header>
+            {{ with .pages }}
+              <ul class="lb-roadmap-lesson-list">
+                {{ range . }}
+                  {{ $number := replaceRE `^module-([0-9]+)-([0-9]+)$` `$1.$2` .File.ContentBaseName }}
+                  <li>
+                    <a class="lb-roadmap-lesson" data-course-lesson="{{ .File.ContentBaseName }}" href="{{ .RelPermalink }}">
+                      <span class="lb-roadmap-lesson__number">{{ if findRE `^[0-9]+\.[0-9]+$` $number }}{{ $number }}{{ else }}·{{ end }}</span>
+                      <span class="lb-roadmap-lesson__title">{{ replaceRE `^模块\s+[0-9.]+[：:]\s*` "" .Title }}</span>
+                    </a>
+                  </li>
+                {{ end }}
+              </ul>
+            {{ else }}
+              <p class="lb-roadmap-module__empty">课程尚未发布，敬请期待。</p>
             {{ end }}
-          </div>
-          {{ partial "components/pagination.html" . }}
-        </div>
-        <!-- sidebar -->
-        <aside class="lg:col-4">
-          {{ partial "widgets/section-sidebar" . }}
-        </aside>
+          </section>
+        {{ end }}
       </div>
     </div>
   </section>

@@ -12,51 +12,11 @@ banner:
     link: "/zero-to-fullstack/"
 
 # ─────────────────────────────────────────────
-# 方案 B：课程卡片数据
+# 课程卡片区块文案，系列数据在 data/courses.yaml
 # ─────────────────────────────────────────────
 courses:
   section_title: "课程系列"
   section_subtitle: "若你也是0基础，那你可能来对了"
-  items:
-    - title: "零到全栈"
-      status: "录制中"
-      status_active: true
-      description: "从完全零基础出发，用 8 个模块，带你把第一个全栈项目从本地跑到公网上线。"
-      tech:
-        - "React"
-        - "Next.js"
-        - "Python"
-        - "FastAPI"
-        - "Linux"
-      button:
-        label: "进入课程"
-        link: "/zero-to-fullstack/"
-
-    - title: "玩转 Agent"
-      status: "筹备中"
-      status_active: false
-      description: "学会驾驭 DeepSeek Harness、Pi Agent 等 AI 工具完成真实任务，理解 Agent 背后的工作机制与局限。"
-      tech:
-        - "DeepSeek Harness"
-        - "Pi Agent"
-        - "AI 工作流"
-        - "Prompt 工程"
-      button:
-        label: "加入等待"
-        link: "/ai-agent/"
-
-    - title: "深度学习"
-      status: "筹备中"
-      status_active: false
-      description: "从神经网络的数学直觉出发，理解 LLM 的工作原理，用 PyTorch 亲手验证每一个核心概念。"
-      tech:
-        - "神经网络原理"
-        - "PyTorch"
-        - "LLM 原理"
-        - "Transformer"
-      button:
-        label: "加入等待"
-        link: "/deep-learning/"
 
 # ─────────────────────────────────────────────
 # Why 区块：为什么在 AI 时代还要学全栈开发

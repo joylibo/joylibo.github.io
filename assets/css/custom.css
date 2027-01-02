@@ -1086,7 +1086,7 @@ h1, h2, h3, h4, h5, h6,
 .lb-search-status {
   margin: 0;
   padding: 0.8rem 1rem;
-  color: var(--lb-text-tertiary);
+  color: var(--lb-text-secondary);
   font-size: 0.82rem;
 }
 
@@ -1115,6 +1115,20 @@ h1, h2, h3, h4, h5, h6,
   color: var(--lb-accent);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
+}
+
+.lb-search-result__section {
+  color: var(--lb-text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lb-search-result mark {
+  color: var(--lb-accent);
+  background: var(--lb-accent-muted);
+  font-weight: 700;
+  border-radius: 2px;
 }
 
 .lb-search-result__summary {
@@ -1423,4 +1437,102 @@ h1, h2, h3, h4, h5, h6,
     margin-top: 0.75rem;
     font-size: 1rem;
   }
+}
+
+/* 课程目录：采用教材式的模块—课次排版，不使用全局 .container 宽度。 */
+.lb-roadmap { padding: 2.7rem 1.5rem 4rem; }
+.lb-roadmap-container { width: 100%; max-width: 900px; margin-inline: auto; }
+.lb-roadmap-intro { padding-bottom: 1.5rem; }
+.lb-roadmap-intro h1 { font-size: clamp(2.05rem, 5vw, 2.65rem); line-height: 1.2; margin: 0 0 .55rem; }
+.lb-roadmap-summary { color: var(--lb-text-secondary); font-size: .95rem; line-height: 1.6; margin: 0; }
+.lb-roadmap-summary__separator { margin-inline: .5em; }
+/* 上次阅读仅在浏览器具有有效本地记录时出现。 */
+.lb-roadmap-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .7rem;
+  margin-top: .75rem;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+.lb-roadmap-resume[hidden] { display: none; }
+.lb-roadmap-resume__label { color: var(--lb-text-secondary); flex-shrink: 0; }
+.lb-roadmap-resume__link { color: var(--lb-accent); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; min-width: 0; }
+.lb-roadmap-resume__link:hover { color: var(--lb-text-primary); }
+.lb-roadmap-resume__clear {
+  font-size: .78rem;
+  color: var(--lb-text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: .15rem .25rem;
+}
+.lb-roadmap-resume__clear:hover { color: var(--lb-accent); text-decoration: underline; }
+.lb-roadmap-resume__clear:focus-visible { outline: 2px solid var(--lb-accent); outline-offset: 2px; }
+
+.lb-roadmap-mobile-nav { display: none; }
+.lb-roadmap-modules, .lb-roadmap-module { scroll-margin-top: 104px; min-width: 0; }
+.lb-roadmap-module {
+  display: grid;
+  grid-template-columns: minmax(0, 216px) minmax(0, 1fr);
+  gap: 2.75rem;
+  align-items: start;
+  border-top: 1px solid var(--lb-border-subtle);
+  padding: 1.45rem 0;
+}
+.lb-roadmap-module:last-child { border-bottom: 1px solid var(--lb-border-subtle); }
+.lb-roadmap-module__header { padding: .12rem 0; }
+.lb-roadmap-module__number {
+  display: block;
+  font-family: monospace;
+  color: var(--lb-accent);
+  font-size: .8rem;
+  line-height: 1.5;
+  margin-bottom: .35rem;
+}
+.lb-roadmap-module__header h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--lb-text-primary);
+  margin: 0;
+}
+.lb-roadmap-lesson-list { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.lb-roadmap-lesson-list li { margin: 0; padding: 0; }
+.lb-roadmap-lesson {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: .65rem;
+  align-items: baseline;
+  min-height: 30px;
+  padding: .14rem .25rem;
+  border-radius: .25rem;
+  color: var(--lb-text-primary);
+  text-decoration: none;
+}
+.lb-roadmap-lesson__number { color: var(--lb-text-secondary); font-family: monospace; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.lb-roadmap-lesson__title { font-size: 1.06rem; line-height: 1.5; overflow-wrap: anywhere; }
+.lb-roadmap-lesson:hover, .lb-roadmap-lesson:focus-visible { background: var(--lb-surface); }
+.lb-roadmap-lesson:hover .lb-roadmap-lesson__title, .lb-roadmap-lesson:focus-visible .lb-roadmap-lesson__title { color: var(--lb-accent); text-decoration: underline; text-underline-offset: .2em; }
+.lb-roadmap-module__empty { color: var(--lb-text-secondary); font-size: .95rem; }
+.lb-roadmap a:focus-visible, .lb-roadmap summary:focus-visible { outline: 2px solid var(--lb-accent); outline-offset: 2px; }
+@media (max-width: 650px) {
+  .lb-roadmap { padding: 1.65rem 1.2rem 3rem; }
+  .lb-roadmap-intro { padding-bottom: .8rem; }
+  .lb-roadmap-mobile-nav { display: block; margin-bottom: .85rem; font-size: .9rem; color: var(--lb-text-secondary); }
+  .lb-roadmap-mobile-nav summary { min-height: 36px; cursor: pointer; padding: .4rem 0; }
+  .lb-roadmap-mobile-nav nav { border-left: 1px solid var(--lb-border-subtle); padding-left: .65rem; }
+  .lb-roadmap-mobile-nav a { display: flex; gap: .65rem; padding: .4rem 0; text-decoration: none; color: var(--lb-text-secondary); }
+  .lb-roadmap-mobile-nav a span { color: var(--lb-accent); font-family: monospace; flex-shrink: 0; }
+  .lb-roadmap-module { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1.2rem 0; }
+  .lb-roadmap-module__header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .6rem; padding: 0; }
+  .lb-roadmap-module__number { margin: 0; }
+  .lb-roadmap-module__header h2 { font-size: 1.2rem; }
+  .lb-roadmap-lesson { grid-template-columns: 2.35rem minmax(0,1fr); gap: .35rem; padding: .18rem 0; min-height: 34px; }
+  .lb-roadmap-lesson__title { font-size: 1rem; }
+}
+@media (min-width: 651px) and (max-width: 850px) {
+  .lb-roadmap-module { grid-template-columns: minmax(0, 172px) minmax(0, 1fr); gap: 1.7rem; }
+  .lb-roadmap-module__header h2 { font-size: 1.2rem; }
 }

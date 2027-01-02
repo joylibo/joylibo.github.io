@@ -9,6 +9,8 @@
     "dev:local": "concurrently \"node scripts/themeGenerator.js --watch\" \"hugo server --disableFastRender --ignoreCache --bind 127.0.0.1 --port 1314\"",
     "build": "node scripts/themeGenerator.js && hugo --gc --minify --ignoreCache --cleanDestinationDir --templateMetrics --templateMetricsHints --forceSyncStatic",
     "build:toy": "node scripts/build-toy.mjs",
+    "check:roadmap": "node scripts/check-course-roadmap.mjs",
+    "check:search": "node scripts/check-search.mjs",
     "check:toy": "node scripts/check-toy-output.mjs",
     "preview": "node scripts/themeGenerator.js && hugo server --disableFastRender --ignoreCache --navigateToChanged --templateMetrics --templateMetricsHints --watch --forceSyncStatic -e production --minify",
     "dev:example": "concurrently \"node scripts/themeGenerator.js --watch\" \"hugo server -s exampleSite\"",

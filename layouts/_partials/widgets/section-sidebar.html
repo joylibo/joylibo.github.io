@@ -9,16 +9,10 @@
 
 {{ $sectionCategories := slice }}
 {{ $sectionTags := slice }}
-{{ $courseCategoryOrder := dict
-  "开发者起点" 1
-  "系统与网络" 2
-  "网页与版本控制" 3
-  "现代前端工程" 4
-  "API与后端" 5
-  "依赖于数据持久化" 6
-  "部署与运维上线" 7
-  "技术视野与学习方法" 8
-}}
+{{ $courseCategoryOrder := dict }}
+{{ range $index, $module := (index hugo.Data.courses.series "zero-to-fullstack").modules }}
+  {{ $courseCategoryOrder = merge $courseCategoryOrder (dict $module.category (add $index 1)) }}
+{{ end }}
 
 {{ range site.Taxonomies.categories }}
   {{ $sectionPages := where .Pages "Section" "in" $sections }}

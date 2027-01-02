@@ -16,45 +16,48 @@
 
     {{/* 课程卡片网格 */}}
     <div class="lb-courses-grid">
-      {{ range $idx, $item := .items }}
-        {{ $active := .status_active }}
-        {{ $eventName := cond (eq $idx 0) "home_course_click_zero_to_fullstack" (cond (eq $idx 1) "home_course_click_play_agent" "home_course_click_deep_learning") }}
-        <div class="lb-course-card">
+      {{ range hugo.Data.courses.order }}
+        {{ $item := index hugo.Data.courses.series . }}
+        {{ with $item }}
+          {{ $active := .status_active }}
+          {{ $eventName := .ga_event }}
+          <div class="lb-course-card">
 
-          {{/* 状态 badge */}}
-          {{ if $active }}
-            <span class="lb-course-badge lb-course-badge--active">{{ .status }}</span>
-          {{ else }}
-            <span class="lb-course-badge lb-course-badge--soon">{{ .status }}</span>
-          {{ end }}
+            {{/* 状态 badge */}}
+            {{ if $active }}
+              <span class="lb-course-badge lb-course-badge--active">{{ .status }}</span>
+            {{ else }}
+              <span class="lb-course-badge lb-course-badge--soon">{{ .status }}</span>
+            {{ end }}
 
-          {{/* 标题 */}}
-          <h3 class="lb-course-card__title">{{ .title }}</h3>
+            {{/* 标题 */}}
+            <h3 class="lb-course-card__title">{{ .title }}</h3>
 
-          {{/* 描述 */}}
-          <p class="lb-course-card__desc">{{ .description }}</p>
+            {{/* 描述 */}}
+            <p class="lb-course-card__desc">{{ .description }}</p>
 
-          {{/* 技术标签 */}}
-          {{ with .tech }}
-            <div class="lb-course-card__tech">
-              {{ range . }}
-                <span class="lb-tech-tag">{{ . }}</span>
-              {{ end }}
-            </div>
-          {{ end }}
+            {{/* 技术标签 */}}
+            {{ with .tech }}
+              <div class="lb-course-card__tech">
+                {{ range . }}
+                  <span class="lb-tech-tag">{{ . }}</span>
+                {{ end }}
+              </div>
+            {{ end }}
 
-          {{/* 按钮 */}}
-          {{ with .button }}
-            <div class="lb-course-card__footer">
-              {{ if $active }}
-                <a href="{{ if strings.HasPrefix .link `http` }}{{ .link }}{{ else }}{{ .link | relURL }}{{ end }}" class="lb-btn lb-btn--primary" data-lb-action="navigate" data-lb-ga-event="{{ $eventName }}" data-lb-ga-category="home_course_card" data-lb-ga-label="{{ $item.title }}">{{ .label }}</a>
-              {{ else }}
-                <button type="button" data-lb-url="{{ .link | absURL }}" class="lb-btn lb-btn--outline" data-lb-action="feedback" data-lb-feedback-text="已收到" data-lb-ga-event="{{ $eventName }}" data-lb-ga-category="home_course_card" data-lb-ga-label="{{ $item.title }}">{{ .label }}</button>
-              {{ end }}
-            </div>
-          {{ end }}
+            {{/* 按钮 */}}
+            {{ with .button }}
+              <div class="lb-course-card__footer">
+                {{ if $active }}
+                  <a href="{{ if strings.HasPrefix .link `http` }}{{ .link }}{{ else }}{{ .link | relURL }}{{ end }}" class="lb-btn lb-btn--primary" data-lb-action="navigate" data-lb-ga-event="{{ $eventName }}" data-lb-ga-category="home_course_card" data-lb-ga-label="{{ $item.title }}">{{ .label }}</a>
+                {{ else }}
+                  <button type="button" data-lb-url="{{ .link | absURL }}" class="lb-btn lb-btn--outline" data-lb-action="feedback" data-lb-feedback-text="已收到" data-lb-ga-event="{{ $eventName }}" data-lb-ga-category="home_course_card" data-lb-ga-label="{{ $item.title }}">{{ .label }}</button>
+                {{ end }}
+              </div>
+            {{ end }}
 
-        </div>
+          </div>
+        {{ end }}
       {{ end }}
     </div>
 

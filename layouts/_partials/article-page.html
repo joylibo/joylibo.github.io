@@ -1,7 +1,7 @@
 <section class="section pt-7">
   <div class="container">
     <div class="lb-article-layout">
-      <article class="lb-article-main">
+      <article class="lb-article-main"{{ if and (eq .Section "zero-to-fullstack") .File }} data-course-reading="{{ .File.ContentBaseName }}"{{ end }}>
         <p class="lb-article-kicker">
           {{ if eq .Section "blog" }}文章{{ else }}零到全栈 · 课程{{ end }}
         </p>

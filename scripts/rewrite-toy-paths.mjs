@@ -78,6 +78,17 @@ for (const absoluteFile of files) {
     (_, quote, url) =>
       `this.src=${quote}${relativeTarget(url, htmlFile)}${quote}`,
   );
+  // Hugo aliases use meta refresh, not a regular link. Keep those redirects
+  // inside the Toy bundle when it is hosted under a subdirectory.
+  html = html.replace(/<meta\b[^>]*>/gi, (tag) => {
+    if (!/\bhttp-equiv=(?:"refresh"|'refresh'|refresh)(?=\s|>)/i.test(tag)) return tag;
+    return tag.replace(/(\bcontent=)(['"])([^'"]*)\2/i, (_, prefix, quote, value) => {
+      const rewritten = value.replace(/(\burl\s*=\s*)(\/[^\s]+)$/i, (_, lead, url) =>
+        `${lead}${relativeTarget(url, htmlFile)}`,
+      );
+      return `${prefix}${quote}${rewritten}${quote}`;
+    });
+  });
   await fs.writeFile(absoluteFile, html);
 }
 

@@ -3,6 +3,93 @@
   const openButton = document.querySelector("[data-toc-open]");
   const closeButtons = document.querySelectorAll("[data-toc-close]");
 
+  // Remember only one lesson and its current heading, on this browser.
+  // No login, network request, analytics event, or inferred completion state.
+  const readingKey = "joylibo:zero-to-fullstack:last-reading:v1";
+  const readingArticle = document.querySelector("[data-course-reading]");
+  const lessonId = readingArticle?.dataset.courseReading || "";
+  const content = readingArticle?.querySelector(".content");
+  const resume = document.querySelector("[data-course-resume]");
+
+  const readPosition = () => {
+    try {
+      const record = JSON.parse(localStorage.getItem(readingKey) || "null");
+      return record && typeof record.lesson === "string" &&
+        typeof record.anchor === "string" && record.lesson.length <= 120 &&
+        record.anchor.length <= 500 ? record : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const validHeading = (id) => {
+    if (!id || id.length > 500) return "";
+    const element = document.getElementById(id);
+    return element && content?.contains(element) && /^H[1-6]$/.test(element.tagName) ? id : "";
+  };
+  let readingAnchor = "";
+  try { readingAnchor = validHeading(decodeURIComponent(location.hash.slice(1))); } catch {}
+
+  const rememberPosition = (claim = false) => {
+    if (!lessonId || document.hidden) return;
+    const previous = readPosition();
+    // A hidden or previously open tab must not overwrite another lesson's
+    // more recent reading position just because its scroll handler ran.
+    if (!claim && previous?.lesson !== lessonId) return;
+    if (previous?.lesson === lessonId && previous.anchor === readingAnchor) return;
+    try {
+      localStorage.setItem(readingKey, JSON.stringify({ lesson: lessonId, anchor: readingAnchor }));
+    } catch {
+      // Storage may be unavailable in private or sandboxed browsing.
+    }
+  };
+
+  const renderResume = () => {
+    if (!resume) return;
+    const record = readPosition();
+    const link = resume.querySelector("[data-course-resume-link]");
+    const lesson = record && [...document.querySelectorAll("[data-course-lesson]")]
+      .find((item) => item.dataset.courseLesson === record.lesson);
+    if (!lesson || !link) {
+      resume.hidden = true;
+      return;
+    }
+    // The destination and displayed title always come from the current
+    // generated directory, never from an untrusted string in localStorage.
+    const url = new URL(lesson.href, location.href);
+    if (record.anchor) url.hash = encodeURIComponent(record.anchor);
+    link.href = url.href;
+    const number = lesson.querySelector(".lb-roadmap-lesson__number")?.textContent.trim() || "";
+    const title = lesson.querySelector(".lb-roadmap-lesson__title")?.textContent.trim() || "";
+    link.textContent = [number, title].filter(Boolean).join(" ") + " →";
+    resume.hidden = false;
+  };
+
+  if (lessonId) {
+    rememberPosition(true);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) rememberPosition(true);
+    });
+    window.addEventListener("pageshow", () => rememberPosition(true));
+    window.addEventListener("hashchange", () => {
+      try {
+        readingAnchor = validHeading(decodeURIComponent(location.hash.slice(1)));
+        rememberPosition();
+      } catch {}
+    });
+  }
+  if (resume) {
+    renderResume();
+    window.addEventListener("pageshow", renderResume);
+    window.addEventListener("storage", (event) => {
+      if (event.key === readingKey || event.key === null) renderResume();
+    });
+    resume.querySelector("[data-course-resume-clear]")?.addEventListener("click", () => {
+      try { localStorage.removeItem(readingKey); } catch {}
+      resume.hidden = true;
+    });
+  }
+
   const setTocOpen = (open) => {
     if (!toc || !openButton) return;
     document.body.classList.toggle("lb-toc-is-open", open);
@@ -53,6 +140,10 @@
     const setActive = (id) => {
       if (id === activeId) return;
       activeId = id;
+      if (lessonId) {
+        readingAnchor = validHeading(id);
+        rememberPosition();
+      }
       let activeLink = null;
       tocLinks.forEach((link) => {
         const on = decodeURIComponent(link.hash.slice(1)) === id;

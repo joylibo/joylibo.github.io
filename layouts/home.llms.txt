@@ -6,19 +6,19 @@
 
 请在引用时注明作者和原文链接。下列链接指向 Markdown 全文，每篇开头都附有网页原文。
 
-{{- $lessons := where site.RegularPages "Section" "zero-to-fullstack" }}
-{{- $names := dict
-  "1" "建立学习起点" "2" "建立最小技术地图" "3" "做出第一个前端结果" "4" "把项目升级成现代前端"
-  "5" "理解 API，初识后端" "6" "感受生态的力量" "7" "走完真正的上线闭环" "8" "结课" }}
-{{- $module := "" }}
-{{- range $lessons.ByWeight }}
-  {{- $number := delimit (findRE "^[0-9]+" (strings.TrimPrefix "module-" .File.ContentBaseName) 1) "" | default "0" }}
-  {{- if ne $number $module }}
-    {{- $module = $number }}
+{{- range hugo.Data.courses.order }}
+{{- $course := index hugo.Data.courses.series . }}
+{{- if $course.section }}
+{{- range partial "course-groups.html" $course }}
+{{- if .pages }}
 
-## 零到全栈 · {{ if eq $module "0" }}其他课件{{ else }}模块 {{ $module }}{{ with index $names $module }} · {{ . }}{{ end }}{{ end }}
-{{ end }}
+## {{ $course.title }} · {{ if eq .id "other" }}{{ .title }}{{ else }}模块 {{ .id }} · {{ .title }}{{ end }}
+{{ range .pages }}
 - [{{ .Title }}]({{ (.OutputFormats.Get "Markdown").Permalink }}){{ with .Description }}：{{ . }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
 {{- end }}
 
 ## 博客

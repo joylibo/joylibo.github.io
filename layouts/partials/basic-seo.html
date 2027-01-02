@@ -23,7 +23,7 @@
 
 <!-- meta canonical -->
 {{ $canonical := .Permalink }}
-{{ if $isList }}
+{{ if and $isList (eq .Section "blog") }}
   {{ $pager := partial "section-pager.html" . }}
   {{ $canonical = $pager.URL | absURL }}
   {{ if gt $pager.PageNumber 1 }}

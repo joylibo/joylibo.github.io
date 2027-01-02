@@ -1,0 +1,67 @@
+# 课程系列、模块顺序和学习目标。课次标题、摘要、发布状态仍由各篇 Markdown 管理。
+order: [zero-to-fullstack, ai-agent, deep-learning]
+series:
+  zero-to-fullstack:
+    title: 零到全栈
+    section: zero-to-fullstack
+    status: 录制中
+    status_active: true
+    description: 从完全零基础出发，用 8 个模块，带你把第一个全栈项目从本地跑到公网上线。
+    tech: [React, Next.js, Python, FastAPI, Linux]
+    ga_event: home_course_click_zero_to_fullstack
+    button:
+      label: 进入课程
+      link: /zero-to-fullstack/
+    modules:
+      - id: "1"
+        title: 开发者起点
+        category: 开发者起点
+        goal: 明白为什么要学习全栈开发，了解整条路线，并做好课前准备。
+      - id: "2"
+        title: 系统与网络
+        category: 系统与网络
+        goal: 认识电脑、终端和互联网，并亲手使用一台云服务器。
+      - id: "3"
+        title: 网页与版本控制
+        category: 网页与版本控制
+        goal: 做出网页，用 Git 管理代码，再把它发布到公网。
+      - id: "4"
+        title: 现代前端工程
+        category: 现代前端工程
+        goal: 从模块化走向构建和组件化，用 React 与 Next.js 组织并发布项目。
+      - id: "5"
+        title: API与后端
+        category: API与后端
+        goal: 亲手体验 HTTP 请求和响应，用 FastAPI 实现后端，与网页完成联调。
+      - id: "6"
+        title: 依赖于数据持久化
+        category: 依赖于数据持久化
+        goal: 借助 Python 库实现文字分析，用数据库保存数据，并理解会话。
+      - id: "7"
+        title: 部署与运维上线
+        category: 部署与运维上线
+        goal: 完成全栈应用部署、HTTPS、日志和自动化发布，体验 PostgreSQL 的迁移。
+      - id: "8"
+        title: 技术视野与学习方法
+        category: 技术视野与学习方法
+        goal: 放眼更多软件形态和技术栈，思考如何独立学习下一门技术。
+  ai-agent:
+    title: 玩转 Agent
+    status: 筹备中
+    status_active: false
+    description: 学会驾驭 DeepSeek Harness、Pi Agent 等 AI 工具完成真实任务，理解 Agent 背后的工作机制与局限。
+    tech: [DeepSeek Harness, Pi Agent, AI 工作流, Prompt 工程]
+    ga_event: home_course_click_play_agent
+    button:
+      label: 加入等待
+      link: /ai-agent/
+  deep-learning:
+    title: 深度学习
+    status: 筹备中
+    status_active: false
+    description: 从神经网络的数学直觉出发，理解 LLM 的工作原理，用 PyTorch 亲手验证每一个核心概念。
+    tech: [神经网络原理, PyTorch, LLM 原理, Transformer]
+    ga_event: home_course_click_deep_learning
+    button:
+      label: 加入等待
+      link: /deep-learning/

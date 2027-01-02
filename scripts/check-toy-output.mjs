@@ -19,6 +19,23 @@ const failures = [];
 
 for (const file of allFiles.filter((item) => item.endsWith(".html"))) {
   const html = await fs.readFile(file, "utf8");
+  // Redirect pages have no normal <a href>, so test their refresh targets too.
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+    if (!/\bhttp-equiv=(?:"refresh"|'refresh'|refresh)(?=\s|>)/i.test(tag)) continue;
+    const redirect = tag.match(/\bcontent=(['"])[^'"]*?\burl\s*=\s*([^'"]+)\1/i)?.[2];
+    if (!redirect || /^(?:https?:|\/\/)/i.test(redirect)) continue;
+    if (redirect.startsWith("/")) {
+      failures.push(`${path.relative(dist, file)}: root-absolute refresh target ${redirect}`);
+      continue;
+    }
+    const target = path.resolve(path.dirname(file), redirect.split(/[?#]/, 1)[0]);
+    try {
+      const stat = await fs.stat(target);
+      if (stat.isDirectory()) await fs.access(path.join(target, "index.html"));
+    } catch {
+      failures.push(`${path.relative(dist, file)}: missing refresh target ${redirect}`);
+    }
+  }
   const tags =
     html.match(
       /<(?:a|audio|form|iframe|img|link|script|source|video)\b[^>]*>/gi,

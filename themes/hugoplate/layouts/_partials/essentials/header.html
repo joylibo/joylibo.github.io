@@ -119,15 +119,19 @@
       {{ with site.Params.search }}
         {{ if .enable }}
           <button
-            aria-label="search"
+            aria-label="站内搜索"
+            title="站内搜索 (Ctrl/⌘ + K)"
             class="border-border text-text-dark hover:text-primary
-            dark:border-darkmode-border mr-5 inline-block border-r pr-5
+            dark:border-darkmode-border mr-5 inline-flex items-center border-r pr-5
             text-xl dark:text-white cursor-pointer dark:hover:text-darkmode-primary
             {{ if not (or site.Params.navigation_button.enable site.Params.theme_switcher) }}
               lg:border-r-0 lg:pr-0
             {{ end }}"
             data-target="search-modal">
-            <i class="fa-solid fa-search"></i>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
           </button>
         {{ end }}
       {{ end }}
