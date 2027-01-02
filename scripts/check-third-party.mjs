@@ -34,6 +34,14 @@ for (const file of pageFiles) {
     diagramsFound++;
   }
 }
+// Blog and related-content cards deliberately use the site's compact text-only layout.
+const blogHtml = fs.readFileSync(path.join(dir, "blog", "index.html"), "utf8");
+const blogCards = blogHtml.match(/<article\b[^>]*\bclass=(?:"[^"]*\blb-content-card\b[^"]*"|'[^']*\blb-content-card\b[^']*'|lb-content-card(?=\s|>))[^>]*>[\s\S]*?<\/article>/gi) || [];
+assert(blogCards.length > 0, "Blog list must use the original text-only content cards");
+for (const card of blogCards) {
+  assert(!/<(?:img|picture)\b/i.test(card), "Blog card must not render cover images");
+  assert(/lb-content-card__title/.test(card), "Blog card title structure must remain intact");
+}
 assert(diagramsFound > 0 || knownHashes.size === 0, "Mermaid articles render diagrams");
 const svgFiles = allFiles.filter(f => f.endsWith(".svg") && path.dirname(f) === path.join(dir,"mermaid"));
 assert.equal(svgFiles.length,renderedHashes.size * 2,"light and dark SVGs published for every rendered diagram");
